@@ -88,6 +88,24 @@ textarea.tall{min-height:180px}
 textarea.short{min-height:52px}
 textarea[readonly]{background:#f7f6f2}
 
+/* ① 한 문장씩 */
+.rows{display:flex;flex-direction:column;gap:8px}
+.srow{display:grid;grid-template-columns:28px 1fr 40px;gap:6px;align-items:start}
+.srow .no{font-weight:700;color:var(--pri);font-size:14px;text-align:right;padding-top:12px}
+.srow textarea{min-height:48px;resize:none}
+.srow .x{min-height:48px;min-width:0;padding:0;border-radius:10px;color:var(--sub);font-weight:400}
+.srow .multi{grid-column:2/4;font-size:13px;color:#8a3a12;background:#fff4ec;border-radius:8px;padding:6px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.srow .multi .btn{min-height:30px;padding:2px 10px;font-size:13px}
+.ex{border:1px solid #d6e5e2;border-radius:10px;background:#f6faf9;margin:0 0 10px}
+.ex summary{cursor:pointer;padding:9px 12px;font-weight:700;color:var(--pri);font-size:15px}
+.ex-b{padding:0 14px 12px;font-size:15px}
+.ex-b ul,.ex-b ol{margin:2px 0 10px;padding-left:22px}
+.ex-b li{margin:2px 0}
+.ex-what{margin:6px 0 2px;font-weight:700;font-size:14px;color:var(--sub)}
+.ex-s li{background:#fff;border-radius:6px;padding:2px 8px;margin:4px 0}
+.ex-note{margin:0;font-size:13px;color:var(--sub)}
+.multi-en{grid-column:2;font-size:12px;color:#8a3a12;margin-top:-4px}
+
 /* ② 짝 */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed var(--line)}
 .pair:first-of-type{border-top:0}
@@ -141,7 +159,8 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
   .tabs{grid-template-columns:repeat(2,1fr)}
   .panel{padding:18px 14px 14px}
   .pair{grid-template-columns:1fr;gap:6px}
-  .changed{grid-column:1}
+  .changed,.multi-en{grid-column:1}
+  .srow{grid-template-columns:22px 1fr 36px;gap:4px}
   .ba{grid-template-columns:1fr}
   .actions .btn{flex:1}
   .actions .when{flex-basis:100%}
@@ -188,28 +207,69 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
     <div class="panel" id="p1" data-s="1" hidden>
       <h2>① 한글 초안</h2>
       <p class="desc">올해 나의 한 해를 돌아보며 서론·본론·결론으로 나누어 한글로 써 봅시다.</p>
-      <div class="tip">💡 <b>한 문장에 한 생각만!</b> 문장이 끝나면 꼭 마침표(.)를 찍으세요.<br>다음 시간에 마침표를 기준으로 문장을 나누어 한 문장씩 영어로 옮깁니다. 짧고 분명한 문장일수록 영어로 옮기기 쉬워요.</div>
+      <div class="tip">💡 <b>한 칸에 한 문장, 한 문장에 한 생각만!</b><br>칸 하나에 문장 하나씩 쓰세요. 문장을 다 쓰고 <b>Enter</b>를 누르거나 <b>＋ 문장 추가</b>를 누르면 다음 칸이 생겨요.<br>다음 시간에 이 칸들이 그대로 한 문장씩 영어로 옮길 문장이 돼요. 짧고 분명한 문장일수록 영어로 옮기기 쉬워요.</div>
       <div class="sec">
-        <div class="sec-h"><label for="s1intro">서론</label><span class="cnt" data-cnt="intro"></span></div>
+        <div class="sec-h"><h3>서론</h3><span class="cnt" data-cnt="intro"></span></div>
         <p class="hint">올해 나는 어떤 한 해를 보냈나요? 글 전체의 중심 생각을 소개해요.</p>
-        <textarea id="s1intro" data-k="s1.intro" data-label="① 서론"></textarea>
+        <details class="ex">
+          <summary>✏️ 서론에 무엇을 쓸까? (예시 보기)</summary>
+          <div class="ex-b">
+            <p class="ex-what">이런 내용을 써 보세요</p>
+            <ul>
+              <li>올해를 한 단어나 한 문장으로 표현하기</li>
+              <li>올해 초에 세웠던 목표나 마음가짐</li>
+              <li>이 글에서 어떤 이야기를 할지 미리 알려 주기</li>
+            </ul>
+            <p class="ex-what">예시 문장</p>
+            <ol class="ex-s">
+              <li>나에게 올해는 '도전'의 한 해였다.</li>
+              <li>올해 초에 나는 새로운 일을 두려워하지 않기로 마음먹었다.</li>
+              <li>이 글에서 나는 올해 가장 기억에 남는 두 가지 경험을 이야기하려고 한다.</li>
+            </ol>
+            <p class="ex-note">※ 예시를 그대로 옮기지 말고, <b>나의 이야기</b>로 바꿔 쓰세요.</p>
+          </div>
+        </details>
+        <div class="rows" data-sec="intro"></div>
+        <div class="row-btns"><button class="btn small" type="button" data-add="intro">＋ 문장 추가</button></div>
       </div>
       <div class="sec">
-        <div class="sec-h"><label for="s1body">본론</label><span class="cnt" data-cnt="body"></span></div>
+        <div class="sec-h"><h3>본론</h3><span class="cnt" data-cnt="body"></span></div>
         <p class="hint">기억에 남는 일, 그때의 생각·느낌, 그 일로 배우거나 달라진 점을 구체적으로 써요.</p>
-        <textarea id="s1body" class="tall" data-k="s1.body" data-label="① 본론"></textarea>
+        <div class="rows" data-sec="body"></div>
+        <div class="row-btns"><button class="btn small" type="button" data-add="body">＋ 문장 추가</button></div>
       </div>
       <div class="sec">
-        <div class="sec-h"><label for="s1concl">결론</label><span class="cnt" data-cnt="concl"></span></div>
+        <div class="sec-h"><h3>결론</h3><span class="cnt" data-cnt="concl"></span></div>
         <p class="hint">한 해를 정리하며 느낀 점과 내년의 다짐을 써요.</p>
-        <textarea id="s1concl" data-k="s1.concl" data-label="① 결론"></textarea>
+        <details class="ex">
+          <summary>✏️ 결론에 무엇을 쓸까? (예시 보기)</summary>
+          <div class="ex-b">
+            <p class="ex-what">이런 내용을 써 보세요</p>
+            <ul>
+              <li>한 해를 돌아보며 배운 점이나 느낀 점 정리하기</li>
+              <li>내년에 이루고 싶은 목표나 다짐</li>
+              <li>다짐을 지키기 위해 할 구체적인 행동</li>
+              <li>나 자신이나 듣는 사람에게 전하는 마무리 한마디</li>
+            </ul>
+            <p class="ex-what">예시 문장</p>
+            <ol class="ex-s">
+              <li>올해 나는 실패해도 다시 시작할 수 있다는 것을 배웠다.</li>
+              <li>내년에는 영어로 내 생각을 자신 있게 말하고 싶다.</li>
+              <li>그래서 나는 매일 영어 일기를 세 문장씩 쓸 것이다.</li>
+              <li>내년 이맘때의 나는 지금보다 더 성장해 있을 것이다.</li>
+            </ol>
+            <p class="ex-note">※ 예시를 그대로 옮기지 말고, <b>나의 이야기</b>로 바꿔 쓰세요.</p>
+          </div>
+        </details>
+        <div class="rows" data-sec="concl"></div>
+        <div class="row-btns"><button class="btn small" type="button" data-add="concl">＋ 문장 추가</button></div>
       </div>
     </div>
 
     <!-- ② -->
     <div class="panel" id="p2" data-s="2" hidden>
       <h2>② 영어로 옮기기</h2>
-      <p class="desc">①에서 쓴 한글 글을 마침표 기준으로 한 문장씩 나누었어요. 한글 문장 옆 칸에 영어로 옮겨 쓰세요.</p>
+      <p class="desc">①에서 한 칸에 하나씩 쓴 한글 문장이 순서대로 나와요. 한글 문장 옆 칸에 <b>한 문장씩</b> 영어로 옮겨 쓰세요.</p>
       <div class="tip">💡 ①의 글을 고치면 이 화면의 한글 문장도 자동으로 바뀝니다. 이미 쓴 영어는 같은 문장 옆에 그대로 남아요.</div>
       <div id="pairsBox"></div>
       <div class="stat"><span>영어 단어 수 <b id="s2words">0</b></span><span>영어로 옮긴 문장 <b id="s2filled">0</b> / <span id="s2total">0</span></span></div>
@@ -292,7 +352,7 @@ let busy = false;
 function emptyAI(){ return {none:false, tool:"", how:""}; }
 function emptyData(){
   return {
-    s1:{intro:"",body:"",concl:"",ai:emptyAI()},
+    s1:{v:2,intro:"",body:"",concl:"",ai:emptyAI()},
     s2:{pairs:{intro:[],body:[],concl:[]}, src:null, orphans:[], ai:emptyAI()},
     s3:{edits:[{cat:"",before:"",after:"",why:""},{cat:"",before:"",after:"",why:""}], final:"", ai:emptyAI()},
     s4:{script:"", ai:emptyAI()}
@@ -301,7 +361,12 @@ function emptyData(){
 function normalize(d){
   const e = emptyData();
   d = d && typeof d === "object" ? d : {};
+  const oldS1 = d.s1 && typeof d.s1 === "object" && d.s1.v !== 2;
   for (const k of ["s1","s2","s3","s4"]) d[k] = Object.assign({}, e[k], d[k]||{}), d[k].ai = Object.assign(emptyAI(), d[k].ai||{});
+  if (oldS1){   // 예전 형식(한 칸에 글 전체) → 마침표 기준으로 한 줄에 한 문장
+    for (const [k] of SECS) d.s1[k] = splitSentences(d.s1[k]).join("\n");
+    d.s1.v = 2;
+  }
   d.s2.pairs = Object.assign({intro:[],body:[],concl:[]}, d.s2.pairs||{});
   if (!Array.isArray(d.s2.orphans)) d.s2.orphans = [];
   if (!Array.isArray(d.s3.edits) || !d.s3.edits.length) d.s3.edits = e.s3.edits;
@@ -418,6 +483,7 @@ function fillAll(){
     $("[data-ai=none]",p).checked = !!ai.none; $("[data-ai=tool]",p).value = ai.tool||""; $("[data-ai=how]",p).value = ai.how||"";
     $(".ai",p).classList.toggle("off", !!ai.none);
   });
+  initRows(); for (const [k] of SECS) renderS1(k);
   updateS1Counts(); reconcileS2(); renderS2(); renderS3(); updateS4(); refreshStatus();
 }
 
@@ -493,11 +559,86 @@ document.addEventListener("paste", e=>{
   markDirty(+panel.dataset.s);
 }, true);
 
-/* ---------------- ① ---------------- */
+/* ---------------- ① 한 칸에 한 문장 ---------------- */
+// 저장 형식: data.s1.intro 등은 "문장\n문장\n…" (한 줄 = 한 칸). 교사용 시트에도 한 줄에 한 문장으로 보임.
+const S1_MIN = {intro:3, body:5, concl:3};
+let s1rows = {intro:[], body:[], concl:[]};
+function s1Lines(k){ return String(data.s1[k]||"").split("\n").map(s=>s.trim()).filter(Boolean); }
+function multiCount(t){ return splitSentences(t).length; }
+function initRows(){
+  for (const [k] of SECS){
+    const r = data.s1[k] ? String(data.s1[k]).split("\n") : [];
+    while (r.length < S1_MIN[k]) r.push("");
+    s1rows[k] = r;
+  }
+}
+function syncS1(k){ data.s1[k] = s1rows[k].map(s=>s.replace(/\s+$/,"")).join("\n").replace(/\n+$/,""); }
+function s1Changed(){ markDirty(1); updateS1Counts(); }
+function renderS1(k, focus, caret){
+  const label = SECS.find(x=>x[0]===k)[1];
+  const box = $(`.rows[data-sec=${k}]`), rows = s1rows[k];
+  if (!rows.length) rows.push("");
+  box.innerHTML = "";
+  rows.forEach((txt, i)=>{
+    const row = document.createElement("div"); row.className = "srow";
+    row.innerHTML = `<span class="no">${i+1}</span><textarea rows="1"></textarea><button class="btn x" type="button" title="이 문장 칸 지우기">✕</button>`;
+    const ta = $("textarea", row), x = $(".x", row);
+    ta.value = txt;
+    ta.placeholder = i===0 ? `${label}의 첫 문장을 쓰세요.` : "다음 문장을 쓰세요.";
+    ta.setAttribute("aria-label", `${label} ${i+1}번 문장`);
+    ta.dataset.label = `① ${label} ${i+1}번 문장`;
+    x.setAttribute("aria-label", `${label} ${i+1}번 문장 칸 지우기`);
+    const showMulti = ()=>{
+      row.querySelector(".multi")?.remove();
+      if (multiCount(ta.value) > 1){
+        row.insertAdjacentHTML("beforeend", `<div class="multi">⚠ 이 칸에 문장이 ${multiCount(ta.value)}개 있어요. 한 칸에 한 문장만 써 주세요. <button class="btn small" type="button">칸 나누기</button></div>`);
+        $(".multi .btn", row).addEventListener("click", ()=>{
+          const parts = splitSentences(ta.value);
+          rows.splice(i, 1, ...parts); syncS1(k); renderS1(k, i+parts.length-1); s1Changed();
+        });
+      }
+    };
+    ta.addEventListener("input", ()=>{
+      if (ta.value.includes("\n")){               // 여러 줄을 붙여넣었거나 한글 입력 중 Enter → 줄마다 칸 나누기
+        const parts = ta.value.replace(/\r/g,"").split("\n");
+        rows.splice(i, 1, ...parts); syncS1(k);
+        renderS1(k, i+parts.length-1, parts[parts.length-1].length ? null : 0);
+        return;
+      }
+      rows[i] = ta.value; syncS1(k); showMulti();
+    });
+    ta.addEventListener("keydown", e=>{
+      if (e.isComposing || e.keyCode===229) return;
+      if (e.key==="Enter" && !e.shiftKey){
+        e.preventDefault();
+        const c = ta.selectionStart;
+        rows.splice(i, 1, ta.value.slice(0,c), ta.value.slice(c));
+        syncS1(k); renderS1(k, i+1, 0); s1Changed();
+      } else if (e.key==="Backspace" && ta.selectionStart===0 && ta.selectionEnd===0 && i>0 && !ta.value){
+        e.preventDefault();
+        rows.splice(i, 1); syncS1(k); renderS1(k, i-1); s1Changed();
+      }
+    });
+    x.addEventListener("click", ()=>{
+      if (ta.value.trim() && !confirm(`${label} ${i+1}번 문장을 지울까요?\n"${ta.value.trim().slice(0,40)}"`)) return;
+      rows.splice(i, 1); syncS1(k); renderS1(k, Math.min(i, rows.length-1)); s1Changed();
+    });
+    box.appendChild(row);
+    showMulti();
+    requestAnimationFrame(()=>autoGrow(ta));
+  });
+  if (focus != null){
+    const ta = $$("textarea", box)[Math.max(0, Math.min(focus, rows.length-1))];
+    if (ta){ ta.focus(); const p = caret==null ? ta.value.length : caret; ta.setSelectionRange(p, p); }
+  }
+}
+$$("[data-add]").forEach(b=>b.addEventListener("click", ()=>{
+  const k = b.dataset.add; s1rows[k].push(""); syncS1(k); renderS1(k, s1rows[k].length-1);
+}));
 function updateS1Counts(){
   for (const [k] of SECS){
     const t = data.s1[k] || "";
-    $(`[data-cnt=${k}]`).textContent = `${t.replace(/\s/g,"").length}자 · ${splitSentences(t).length}문장`;
+    $(`[data-cnt=${k}]`).textContent = `${t.replace(/\s/g,"").length}자 · ${s1Lines(k).length}문장`;
   }
 }
 
@@ -509,7 +650,7 @@ function reconcileS2(){
   for (const [k] of SECS){
     const prev = data.s2.pairs[k] || [];
     const used = prev.map(()=>false);
-    const next = splitSentences(src[k]).map(ko=>({ko, en:""}));
+    const next = s1Lines(k).map(ko=>({ko, en:""}));
     next.forEach(n=>{ const j = prev.findIndex((p,i)=>!used[i] && p.ko===n.ko); if (j>=0){ used[j]=true; n.en = prev[j].en||""; if (prev[j].changed) n.changed = true; } });
     next.forEach((n,i)=>{ if (!n.en && prev[i] && !used[i] && (prev[i].en||"").trim()){ used[i]=true; n.en = prev[i].en; n.changed = true; } });
     prev.forEach((p,i)=>{ if (!used[i] && (p.en||"").trim()) data.s2.orphans.push({ko:p.ko, en:p.en}); });
@@ -537,8 +678,13 @@ function renderS2(){
       ta.value = p.en || ""; ta.placeholder = "영어로 옮겨 쓰세요"; ta.lang = "en"; ta.spellcheck = false;
       ta.setAttribute("aria-label", `${label} ${i+1}번 문장 영어`);
       ta.dataset.label = `② ${label} ${i+1}번 영어`;
-      ta.addEventListener("input", ()=>{ p.en = ta.value; if (p.changed){ delete p.changed; row.querySelector(".changed")?.remove(); } autoGrow(ta); markDirty(2); updateS2Counts(); });
+      const multiEn = ()=>{
+        row.querySelector(".multi-en")?.remove();
+        if (multiCount(ta.value) > 1) row.insertAdjacentHTML("beforeend", `<div class="multi-en">↑ 영어도 한 칸에 한 문장으로 옮겨 보세요.</div>`);
+      };
+      ta.addEventListener("input", ()=>{ p.en = ta.value; if (p.changed){ delete p.changed; row.querySelector(".changed")?.remove(); } multiEn(); autoGrow(ta); markDirty(2); updateS2Counts(); });
       row.append(ko, ta);
+      multiEn();
       if (p.changed) row.insertAdjacentHTML("beforeend", `<div class="changed">↑ 한글 문장이 바뀌었어요. 영어도 맞게 고쳤는지 확인하세요.</div>`);
       g.appendChild(row);
       requestAnimationFrame(()=>autoGrow(ta));
@@ -628,7 +774,11 @@ $("#loadS3").addEventListener("click", ()=>{
 /* ---------------- 저장 · 제출 ---------------- */
 function submitWarnings(s){
   const w = [];
-  if (s===1){ for (const [k,l] of SECS) if (!data.s1[k].trim()) w.push(`${l} 칸이 비어 있어요.`); }
+  if (s===1){
+    for (const [k,l] of SECS) if (!s1Lines(k).length) w.push(`${l}이(가) 비어 있어요.`);
+    const m = SECS.reduce((n,[k])=>n + s1Lines(k).filter(t=>multiCount(t)>1).length, 0);
+    if (m) w.push(`한 칸에 두 문장 이상 쓴 곳이 ${m}곳 있어요. (⚠ 표시된 칸의 [칸 나누기]를 누르세요)`);
+  }
   if (s===2){
     let t=0,f=0; for (const [k] of SECS) for (const p of data.s2.pairs[k]) { t++; if (p.en.trim()) f++; }
     if (!t) w.push("영어로 옮길 문장이 없어요. ①을 먼저 써 주세요.");
