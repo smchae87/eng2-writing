@@ -196,6 +196,7 @@ textarea[readonly]{background:#f7f6f2}
 .ckl td.c{text-align:center;width:58px}
 .ckl td.c input{width:20px;height:20px;accent-color:var(--pri);cursor:pointer}
 .ckl tr.no td{background:#fff4ec}
+.ckl tr.grp th{background:#f3f1ec;text-align:left;font-size:13px;color:var(--pri);padding:5px 8px}
 .ai input[type=text]{width:100%;border:1px solid #cfc9bd;border-radius:10px;padding:10px 12px;min-height:44px;background:#fff}
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
 .actions .when{flex:1;min-width:200px;font-size:13px;color:var(--sub)}
@@ -584,20 +585,40 @@ function fillAll(){
 /* ---------------- AI 활용 여부와 과정 확인 (모든 탭) ---------------- */
 const AI_TOOLS = ["번역기 (파파고 등)", "생성형 AI (ChatGPT·제미나이·클로드·뤼튼 등)"];
 const AI_PURPOSES = {
-  1: ["한글 맞춤법·띄어쓰기 확인", "내가 쓴 한글 문장이 자연스러운지 확인"],
-  2: ["모르는 단어·표현의 뜻 확인", "내가 옮긴 영어 문장의 문법 확인", "내가 옮긴 영어가 한글 문장의 뜻과 맞는지 확인"],
-  3: ["고칠 부분(문법·문장구조·어휘·응집성)이 있는지 점검", "더 알맞은 단어·표현 확인", "내가 쓴 수정 이유가 맞는지 확인"]
+  1: [
+    "한글 맞춤법·띄어쓰기 확인",
+    "내가 쓴 한글 문장이 자연스러운지 확인",
+    "긴 문장을 짧고 분명한 문장으로 나누는 방법 확인",
+    "서론·본론·결론에 알맞은 내용이 들어갔는지 확인"
+  ],
+  2: [
+    "모르는 영어 단어·표현의 뜻 확인",
+    "한글 표현을 자연스러운 영어 표현으로 바꾸는 방법 확인",
+    "내가 옮긴 영어 문장의 문법(시제·수 일치 등) 확인",
+    "내가 옮긴 영어가 한글 문장의 뜻과 맞는지 확인",
+    "영어 단어의 철자 확인"
+  ],
+  3: [
+    "문법 오류(시제·수 일치 등)가 있는지 점검",
+    "문장 구조(어순·문장 연결)가 알맞은지 점검",
+    "더 알맞은 어휘·표현이 있는지 확인",
+    "글의 흐름과 연결어(응집성)가 자연스러운지 점검",
+    "내가 쓴 수정 이유가 맞는지 확인"
+  ]
 };
 const AI_CHECKS = [
   "선생님이 미리 안내한 AI 활용 허용 범위를 지켰다.",
   "본인이나 다른 사람의 학번·이름·학교명 등 개인정보를 AI에 입력하지 않았다.",
   "글 전체를 AI에 넣고 쓰기·번역·고쳐쓰기를 통째로 맡기지 않았다.",
   "글은 내가 먼저 쓰고, AI는 확인·점검용으로만 사용했다.",
+  "AI에게는 궁금한 문장이나 단어만 골라서 물어보았다.",
   "AI 답이 맞는지 사전·교과서 등과 비교하여 다시 확인했다.",
-  "AI가 알려 준 내용을 그대로 옮기지 않고, 검토한 뒤 직접 고쳐 썼다.",
+  "AI가 제안한 표현이 내가 원래 하려던 뜻과 같은지 확인했다.",
+  "AI 답 중 내가 이해한 내용만 골라, 직접 고쳐 썼다.",
   "위 AI 활용 기록에 사용 도구와 목적을 표시했다.",
   "내가 쓴 글의 내용과 쓰는 과정을 나의 말로 설명할 수 있다."
 ];
+const AI_CHECK_GROUPS = {0:"지켜야 할 약속", 3:"AI 활용 과정", 8:"마무리"};   // 이 번호 앞에 묶음 제목
 const CK_VALS = [["y","예"],["n","아니요"],["na","해당 없음"]];
 function esc(t){ return String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
 
@@ -624,11 +645,9 @@ function buildAI(p, s){
         ${AI_PURPOSES[s].map(t=>box("checkbox", `${n}-pur`, t, t)).join("")}
         <div class="opt-etc">${box("checkbox", `${n}-pur`, "기타", "기타")}<input type="text" data-ai="purposeEtc" placeholder="다른 목적"></div>
       </div></div>
-      <div class="ai-row"><span class="ai-k">어떻게 활용했나요?</span>
-        <textarea class="short" data-ai="how" placeholder="무엇을 물어봤는지, AI 답을 내가 어떻게 확인하고 바꾸었는지 쓰세요."></textarea></div>
       <h4>점검표 <small>해당 항목에 표시하고, <mark>'아니요' 항목이 있으면 제출 전에 선생님께 확인</mark>하세요.</small></h4>
       <table class="ckl"><thead><tr><th>점검 항목</th>${CK_VALS.map(v=>`<th>${v[1]}</th>`).join("")}</tr></thead><tbody>
-        ${AI_CHECKS.map((t,i)=>`<tr><td>${i+1}. ${t}</td>${CK_VALS.map(v=>`<td class="c"><input type="radio" name="${n}-ck${i}" value="${v[0]}" aria-label="${i+1}번 ${v[1]}"></td>`).join("")}</tr>`).join("")}
+        ${AI_CHECKS.map((t,i)=>(AI_CHECK_GROUPS[i] ? `<tr class="grp"><th colspan="4">${AI_CHECK_GROUPS[i]}</th></tr>` : "") + `<tr data-i="${i}"><td>${i+1}. ${t}</td>${CK_VALS.map(v=>`<td class="c"><input type="radio" name="${n}-ck${i}" value="${v[0]}" aria-label="${i+1}번 ${v[1]}"></td>`).join("")}</tr>`).join("")}
       </tbody></table>
     </div>`;
   $$("[data-ai]", f).forEach(el=> el.dataset.label = `${STAGE_NAMES[s].slice(0,1)} AI 기록`);
@@ -640,7 +659,6 @@ function fillAI(p, s){
   $$(`input[name="${n}-pur"]`, f).forEach(c=> c.checked = a.purposes.includes(c.value));
   $("[data-ai=toolEtc]", f).value = a.toolEtc||"";
   $("[data-ai=purposeEtc]", f).value = a.purposeEtc||"";
-  $("[data-ai=how]", f).value = a.how||"";
   AI_CHECKS.forEach((_, i)=> $$(`input[name="${n}-ck${i}"]`, f).forEach(r=> r.checked = r.value===(a.check[i]||"")));
   showAI(p, s);
 }
@@ -650,7 +668,6 @@ function readAI(p, s){
   a.use = v(`${n}-use`)[0] || "";
   a.tools = v(`${n}-tool`); a.purposes = v(`${n}-pur`);
   a.toolEtc = $("[data-ai=toolEtc]", f).value; a.purposeEtc = $("[data-ai=purposeEtc]", f).value;
-  a.how = $("[data-ai=how]", f).value;
   a.check = AI_CHECKS.map((_, i)=> v(`${n}-ck${i}`)[0] || "");
   // 예전 칸(교사용 시트 호환)
   a.none = a.use==="no";
@@ -661,7 +678,7 @@ function showAI(p, s){
   const a = data["s"+s].ai, f = $(".ai", p);
   $(".ai-yes", f).hidden = a.use !== "yes";
   $(".ai-no", f).hidden = a.use !== "no";
-  $$(".ckl tbody tr", f).forEach((tr, i)=> tr.classList.toggle("no", a.check[i]==="n"));
+  $$(".ckl tbody tr[data-i]", f).forEach(tr=> tr.classList.toggle("no", a.check[+tr.dataset.i]==="n"));
 }
 function aiWarnings(s){
   const a = data["s"+s].ai, w = [];
