@@ -220,6 +220,17 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
 .ex-e .af{color:var(--ok)}
 .ex-e .why{display:block;color:var(--sub);font-size:14px;margin-top:2px}
 .ex-e mark{background:#fff1a8;padding:0 2px;border-radius:3px}
+/* 처음 등록 확인 창 */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(30,25,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;border-radius:22px;border-top:8px solid var(--pri);max-width:400px;width:100%;padding:22px 20px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal-box .big-em{font-size:40px;line-height:1.2}
+.modal-box h3{margin:6px 0 4px;font-size:19px}
+.modal-box .who-big{background:var(--pri-soft);color:var(--pri);border-radius:14px;padding:12px 10px;margin:12px 0;font-size:22px;font-weight:700;line-height:1.4}
+.modal-box .who-big small{display:block;font-size:14px;color:var(--sub);font-weight:400}
+.modal-box p{margin:0 0 6px;font-size:14px;color:var(--sub)}
+.modal-btns{display:flex;gap:8px;margin-top:14px}
+.modal-btns .btn{flex:1}
 /* ===== 귀여운 테마 · 단계별 색 ===== */
 :root{--tint:#f2f7f6;--pri2:#2a7a73;--dot:rgba(29,92,87,.10)}
 body[data-stage="1"],.tab[data-s="1"]{--pri:#c2185b;--pri2:#e0457f;--pri-soft:#fde8f0;--tint:#fff5f9;--dot:rgba(194,24,91,.10)}
@@ -367,7 +378,7 @@ footer{padding-bottom:36px}
     </details>
     <div class="tabs" role="tablist" id="tabs">
       <button class="tab" role="tab" data-s="1" type="button"><span class="n"><span class="em">✏️</span>1차시</span><span class="t">① 한글로 쓰기</span><span class="st"></span></button>
-      <button class="tab" role="tab" data-s="2" type="button"><span class="n"><span class="em">🌏</span>2차시</span><span class="t">② 영어로 옮기기</span><span class="st"></span></button>
+      <button class="tab" role="tab" data-s="2" type="button"><span class="n"><span class="em">🔠</span>2차시</span><span class="t">② 영어로 옮기기</span><span class="st"></span></button>
       <button class="tab" role="tab" data-s="3" type="button"><span class="n"><span class="em">🔍</span>3차시</span><span class="t">③ 고쳐쓰기</span><span class="st"></span></button>
     </div>
 
@@ -433,7 +444,7 @@ footer{padding-bottom:36px}
 
     <!-- ② -->
     <div class="panel" id="p2" data-s="2" hidden>
-      <h2>🌏 ② 영어로 옮기기</h2>
+      <h2>🔠 ② 영어로 옮기기</h2>
       <p class="desc">①에서 한 칸에 하나씩 쓴 한글 문장이 순서대로 나와요. 한글 문장 옆 칸에 <b>한 문장씩</b> 영어로 옮겨 쓰세요.</p>
       <div class="tip">💡 ①의 글을 고치면 이 화면의 한글 문장도 자동으로 바뀝니다. 이미 쓴 영어는 같은 문장 옆에 그대로 남아요.</div>
       <div id="pairsBox"></div>
@@ -506,6 +517,19 @@ footer{padding-bottom:36px}
   </section>
 </main>
 <footer>💾 글을 쓰다가 자주 [임시저장]을 눌러 주세요. 제출한 뒤에도 고쳐서 다시 제출할 수 있어요. 🍀</footer>
+<div class="modal" id="newDlg" hidden role="dialog" aria-modal="true" aria-labelledby="newDlgT">
+  <div class="modal-box">
+    <div class="big-em">📝</div>
+    <h3 id="newDlgT">처음 등록하는 번호예요!</h3>
+    <div class="who-big"><span id="newDlgWho"></span><small>이 정보가 맞나요?</small></div>
+    <p>한 번 등록하면 이 반·번호로 글이 저장돼요.<br>반이나 번호가 틀리면 다른 친구가 접속하지 못해요.</p>
+    <p>방금 입력한 <b>비밀번호 4자리</b>도 꼭 기억해 두세요.</p>
+    <div class="modal-btns">
+      <button class="btn" type="button" id="newDlgNo">다시 입력</button>
+      <button class="btn pri" type="button" id="newDlgYes">네, 맞아요</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -613,6 +637,7 @@ function demoApi(b){
     const key = b.cls+"-"+b.num;
     const now = new Date(Date.now()+9*3600e3).toISOString().replace("T"," ").slice(0,19);
     let r = db[key];
+    if (!r && b.action==="login" && !b.confirmNew) return res({ok:false, needConfirm:true, msg:"처음 등록하는 반·번호예요."});
     if (!r){ r = db[key] = {name:b.name, pw:b.pw, data:null, meta:{}}; }
     else if (r.name !== b.name) return res({ok:false, msg:"이 반·번호는 다른 이름으로 등록되어 있어요."});
     else if (r.pw !== b.pw) return res({ok:false, msg:"비밀번호가 맞지 않아요."});
@@ -637,13 +662,35 @@ $("#loginForm").addEventListener("submit", async e=>{
   if (!c.name) return err.textContent = "이름을 입력하세요.";
   if (!/^\d{4}$/.test(c.pw)) return err.textContent = "비밀번호는 숫자 4자리예요.";
   err.textContent = ""; $("#loginBtn").disabled = true; $("#loginBtn").textContent = "접속 중…";
-  const r = await api(Object.assign({action:"login"}, c));
+  let r = await api(Object.assign({action:"login"}, c));
+  if (!r.ok && r.needConfirm){
+    $("#loginBtn").textContent = "확인 중…";
+    if (!(await confirmNew(c))){
+      $("#loginBtn").disabled = false; $("#loginBtn").textContent = "접속하기";
+      err.textContent = "반·번호·이름을 다시 확인하고 접속하세요.";
+      $("#inCls").focus(); return;
+    }
+    $("#loginBtn").textContent = "접속 중…";
+    r = await api(Object.assign({action:"login", confirmNew:true}, c));
+  }
   $("#loginBtn").disabled = false; $("#loginBtn").textContent = "접속하기";
   if (!r.ok) return err.textContent = r.msg || "접속하지 못했어요.";
   cred = c; sessionStorage.setItem("eng2w-cred", JSON.stringify(c));
   enterApp(r);
 });
 
+/* 처음 등록할 때 "2학년 ○반 ○번 ○○○ 맞나요?" 확인 */
+function confirmNew(c){
+  return new Promise(done=>{
+    const dlg = $("#newDlg");
+    $("#newDlgWho").textContent = `2학년 ${c.cls}반 ${c.num}번 ${c.name}`;
+    dlg.hidden = false; $("#newDlgNo").focus();
+    const close = ok=>{ dlg.hidden = true; $("#newDlgYes").onclick = $("#newDlgNo").onclick = dlg.onkeydown = null; done(ok); };
+    $("#newDlgYes").onclick = ()=>close(true);
+    $("#newDlgNo").onclick = ()=>close(false);
+    dlg.onkeydown = e=>{ if (e.key==="Escape") close(false); };
+  });
+}
 function enterApp(r){
   data = normalize(r.data); meta = r.meta || {};
   // 이 기기에 저장되지 못한 글이 남아 있으면 되살릴지 묻기
@@ -657,7 +704,7 @@ function enterApp(r){
     }catch(e){ localStorage.removeItem(backupKey()); }
   }
   $("#loginView").hidden = true; $("#appView").hidden = false;
-  $("#who").hidden = false; $("#whoText").textContent = `${cred.cls}반 ${cred.num}번 ${cred.name}`;
+  $("#who").hidden = false; $("#whoText").textContent = `2학년 ${cred.cls}반 ${cred.num}번 ${cred.name}`;
   fillAll();
   const first = [1,2,3].find(s=>!(meta["s"+s]||{}).submittedAt) || 3;
   showTab(first);
