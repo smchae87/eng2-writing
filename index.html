@@ -113,7 +113,8 @@ textarea[readonly]{background:#f7f6f2}
 .srow .multi .btn{min-height:30px;padding:2px 10px;font-size:13px}
 .para{border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:10px;padding:10px 12px 4px;margin:0 0 12px;background:#fcfbf8}
 .para-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
-.para-h b{color:var(--pri);font-size:15px}
+.para-h b{color:var(--pri);font-size:15px;white-space:nowrap}
+.para-tip{flex:1;font-size:13px;color:var(--sub)}
 .pcnt{font-size:13px;color:var(--sub)}
 .pcnt.ok{color:var(--ok);font-weight:700}
 .pcnt.no{color:#a05a00;font-weight:700}
@@ -170,10 +171,32 @@ textarea[readonly]{background:#f7f6f2}
 .ai{border:1px solid #d9d3c6;border-radius:12px;padding:14px;margin:22px 0 16px;background:#fbfaf7}
 .ai legend{font-weight:700;padding:0 6px}
 .ai .privacy{background:#fde2e1;color:#8c1d18;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;margin:0 0 10px}
-.ai .chk{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer}
-.ai .chk input{width:20px;height:20px}
+.ai .lead{margin:0 0 12px;font-size:14px;color:var(--sub)}
+.ai h4{margin:16px 0 8px;font-size:15px;color:var(--pri)}
+.ai h4 small{font-weight:400;color:var(--sub);font-size:13px}
+.ai h4 mark{background:#fff1a8;color:#5a3d00;padding:0 3px;border-radius:3px}
+.ai-row{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;padding:10px 0;border-top:1px dashed var(--line)}
+.ai-row:first-of-type{border-top:0}
+.ai-k{font-weight:700;font-size:14px}
+.ai-k small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:15px;line-height:1.45}
+.opt input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--pri)}
+.opt .arrow{color:var(--sub);font-size:13px}
+.opt .t{flex:1;min-width:0}
+.opt b{white-space:nowrap}
+.opt-etc .opt{flex:none;white-space:nowrap}
+.opt-etc{display:flex;align-items:center;gap:8px}
+.opt-etc input[type=text]{min-height:38px;padding:6px 10px}
+.ai-yes[hidden],.ai-no[hidden]{display:none}
+.ai-no{margin:10px 0 0;background:var(--ok-bg);color:var(--ok);border-radius:8px;padding:8px 12px;font-size:14px}
+.ckl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.ckl th,.ckl td{border:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+.ckl thead th{background:#eef3f2;font-size:13px}
+.ckl td.c{text-align:center;width:58px}
+.ckl td.c input{width:20px;height:20px;accent-color:var(--pri);cursor:pointer}
+.ckl tr.no td{background:#fff4ec}
 .ai input[type=text]{width:100%;border:1px solid #cfc9bd;border-radius:10px;padding:10px 12px;min-height:44px;background:#fff}
-.ai.off .aifields{opacity:.45;pointer-events:none}
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
 .actions .when{flex:1;min-width:200px;font-size:13px;color:var(--sub)}
 .actions .btn{min-width:110px}
@@ -184,6 +207,12 @@ textarea[readonly]{background:#f7f6f2}
 footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
 
 @media (max-width:720px){
+  .ai-row{grid-template-columns:1fr}
+  .opt .arrow{display:block}
+  .ckl td.c{width:44px;padding:6px 2px}
+  .ckl thead th{font-size:12px;padding:6px 2px}
+  .para-h{flex-wrap:wrap}
+  .para-tip{order:3;flex-basis:100%}
   .wrap{padding:0 10px}
   .tabs{gap:6px}
   .tab{padding:8px 6px}
@@ -302,17 +331,17 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
         <div class="sec-h"><h3>2️⃣ 본론 <span class="en">(Body)</span></h3><span class="cnt" data-cnt="body"></span></div>
         <table class="guide"><tr><th>들어갈 내용</th><td>경험 <b>3개</b><br>각 경험은 <b>구체적인 일</b> → <b>느낀 점 또는 배운 점</b></td></tr><tr><th>분량</th><td>각 경험을 <b>한 문단</b>에 적기, 한 문단은 <b>2~3문장</b></td></tr></table>
         <div class="para">
-          <div class="para-h"><b>경험 1</b><span class="pcnt" data-pcnt="0"></span></div>
+          <div class="para-h"><b>경험 1</b><span class="para-tip">어떤 일이 있었는지 구체적으로 쓰고, 그 일로 느낀 점 또는 배운 점 쓰기</span><span class="pcnt" data-pcnt="0"></span></div>
           <div class="rows" data-sec="body" data-p="0"></div>
           <div class="row-btns"><button class="btn small" type="button" data-add="body" data-p="0">＋ 문장 추가</button></div>
         </div>
         <div class="para">
-          <div class="para-h"><b>경험 2</b><span class="pcnt" data-pcnt="1"></span></div>
+          <div class="para-h"><b>경험 2</b><span class="para-tip">어떤 일이 있었는지 구체적으로 쓰고, 그 일로 느낀 점 또는 배운 점 쓰기</span><span class="pcnt" data-pcnt="1"></span></div>
           <div class="rows" data-sec="body" data-p="1"></div>
           <div class="row-btns"><button class="btn small" type="button" data-add="body" data-p="1">＋ 문장 추가</button></div>
         </div>
         <div class="para">
-          <div class="para-h"><b>경험 3</b><span class="pcnt" data-pcnt="2"></span></div>
+          <div class="para-h"><b>경험 3</b><span class="para-tip">어떤 일이 있었는지 구체적으로 쓰고, 그 일로 느낀 점 또는 배운 점 쓰기</span><span class="pcnt" data-pcnt="2"></span></div>
           <div class="rows" data-sec="body" data-p="2"></div>
           <div class="row-btns"><button class="btn small" type="button" data-add="body" data-p="2">＋ 문장 추가</button></div>
         </div>
@@ -367,16 +396,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
 
     <!-- 모든 탭 공통 (스크립트로 각 패널에 붙임) -->
     <template id="tplFoot">
-      <fieldset class="ai">
-        <legend>🤖 AI 활용 기록</legend>
-        <p class="privacy">⚠ AI에 이름·학번·학교명 등 개인정보를 절대 입력하지 마세요.</p>
-        <label class="chk"><input type="checkbox" data-ai="none"> 이번 단계에서 AI를 사용하지 않았어요</label>
-        <div class="aifields">
-          <div class="field"><label>사용한 AI 도구</label><input type="text" data-ai="tool" placeholder="예: ChatGPT, 제미나이, 클로드, 파파고, 뤼튼 …"></div>
-          <div class="field" style="margin-bottom:0"><label>어떻게 활용했나요?</label>
-            <textarea class="short" data-ai="how" placeholder="무엇을 물어봤는지, 어떤 도움을 받았는지, AI 답을 내가 어떻게 바꾸었는지 쓰세요."></textarea></div>
-        </div>
-      </fieldset>
+      <fieldset class="ai"></fieldset>
       <div class="actions">
         <span class="when"></span>
         <button class="btn" type="button" data-act="save">임시저장</button>
@@ -407,7 +427,16 @@ let pasteLog = [];        // 붙여넣기 기록(교사용 시트로만 보냄, 
 let cur = 1;
 let busy = false;
 
-function emptyAI(){ return {none:false, tool:"", how:""}; }
+function emptyAI(){ return {use:"", tools:[], toolEtc:"", purposes:[], purposeEtc:"", how:"", check:[], none:false, tool:""}; }
+function fixAI(a){   // 예전 형식(none/tool/how) → 새 형식
+  a = Object.assign(emptyAI(), a||{});
+  if (!a.use && (a.none || a.tool || a.how)) a.use = a.none ? "no" : "yes";
+  if (a.tool && !a.tools.length && !a.toolEtc){ a.tools = ["기타"]; a.toolEtc = a.tool; }
+  if (!Array.isArray(a.tools)) a.tools = [];
+  if (!Array.isArray(a.purposes)) a.purposes = [];
+  if (!Array.isArray(a.check)) a.check = [];
+  return a;
+}
 function emptyData(){
   return {
     s1:{v:3,intro:"",body:"",concl:"",ai:emptyAI()},
@@ -420,7 +449,7 @@ function normalize(d){
   const e = emptyData();
   d = d && typeof d === "object" ? d : {};
   const s1v = d.s1 && typeof d.s1 === "object" ? (d.s1.v || 1) : 3;
-  for (const k of ["s1","s2","s3","s4"]) d[k] = Object.assign({}, e[k], d[k]||{}), d[k].ai = Object.assign(emptyAI(), d[k].ai||{});
+  for (const k of ["s1","s2","s3","s4"]) d[k] = Object.assign({}, e[k], d[k]||{}), d[k].ai = fixAI(d[k].ai);
   if (s1v < 3){   // 예전 형식 → 한 줄에 한 문장(빈 줄 없음). 문단 구분이 없던 글은 첫 문단(본론은 경험 1)에 들어감
     for (const [k] of SECS){
       const lines = s1v < 2 ? splitSentences(d.s1[k]) : String(d.s1[k]||"").split("\n").map(x=>x.trim()).filter(Boolean);
@@ -546,27 +575,116 @@ function setPath(p,v){ const ks = p.split("."); const last = ks.pop(); ks.reduce
 function fillAll(){
   $$("[data-k]").forEach(el=>{ el.value = getPath(el.dataset.k) || ""; autoGrow(el); });
   $$(".panel").forEach(p=>{
-    const s = p.dataset.s, ai = data["s"+s].ai;
-    $("[data-ai=none]",p).checked = !!ai.none; $("[data-ai=tool]",p).value = ai.tool||""; $("[data-ai=how]",p).value = ai.how||"";
-    $(".ai",p).classList.toggle("off", !!ai.none);
+    fillAI(p, +p.dataset.s);
   });
   initRows(); renderAllS1();
   updateS1Counts(); reconcileS2(); renderS2(); renderS3(); refreshStatus();
+}
+
+/* ---------------- AI 활용 여부와 과정 확인 (모든 탭) ---------------- */
+const AI_TOOLS = ["번역기 (파파고 등)", "생성형 AI (ChatGPT·제미나이·클로드·뤼튼 등)"];
+const AI_PURPOSES = {
+  1: ["한글 맞춤법·띄어쓰기 확인", "내가 쓴 한글 문장이 자연스러운지 확인"],
+  2: ["모르는 단어·표현의 뜻 확인", "내가 옮긴 영어 문장의 문법 확인", "내가 옮긴 영어가 한글 문장의 뜻과 맞는지 확인"],
+  3: ["고칠 부분(문법·문장구조·어휘·응집성)이 있는지 점검", "더 알맞은 단어·표현 확인", "내가 쓴 수정 이유가 맞는지 확인"]
+};
+const AI_CHECKS = [
+  "선생님이 미리 안내한 AI 활용 허용 범위를 지켰다.",
+  "본인이나 다른 사람의 학번·이름·학교명 등 개인정보를 AI에 입력하지 않았다.",
+  "글 전체를 AI에 넣고 쓰기·번역·고쳐쓰기를 통째로 맡기지 않았다.",
+  "글은 내가 먼저 쓰고, AI는 확인·점검용으로만 사용했다.",
+  "AI 답이 맞는지 사전·교과서 등과 비교하여 다시 확인했다.",
+  "AI가 알려 준 내용을 그대로 옮기지 않고, 검토한 뒤 직접 고쳐 썼다.",
+  "위 AI 활용 기록에 사용 도구와 목적을 표시했다.",
+  "내가 쓴 글의 내용과 쓰는 과정을 나의 말로 설명할 수 있다."
+];
+const CK_VALS = [["y","예"],["n","아니요"],["na","해당 없음"]];
+function esc(t){ return String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
+
+function buildAI(p, s){
+  const f = $(".ai", p), n = `s${s}`;
+  const box = (type, name, val, text, extra="") =>
+    `<label class="opt"><input type="${type}" name="${name}" value="${esc(val)}"><span class="t">${text}${extra}</span></label>`;
+  f.innerHTML = `
+    <legend>🤖 AI 활용 여부와 과정 확인</legend>
+    <p class="privacy">⚠ AI에 본인이나 다른 사람의 이름·학번·학교명 등 개인정보를 절대 입력하지 마세요.</p>
+    <p class="lead">AI는 선생님이 미리 안내한 범위에서만 사용합니다.</p>
+    <div class="ai-row"><span class="ai-k">나의 AI 활용 여부</span><div class="opts">
+      ${box("radio", `${n}-use`, "no", "<b>사용하지 않음</b>", ` <span class="arrow">→ 아래 기록과 점검표는 쓰지 않아도 돼요</span>`)}
+      ${box("radio", `${n}-use`, "yes", "<b>사용함</b>", ` <span class="arrow">→ 아래 AI 활용 기록과 점검표를 모두 작성</span>`)}
+    </div></div>
+    <div class="ai-no" hidden>✓ 이번 단계에서 AI를 사용하지 않았어요. 점검표는 모두 '해당 없음'으로 기록돼요.</div>
+    <div class="ai-yes" hidden>
+      <h4>AI 활용 기록</h4>
+      <div class="ai-row"><span class="ai-k">사용 도구<small>(해당하는 것 모두)</small></span><div class="opts">
+        ${AI_TOOLS.map(t=>box("checkbox", `${n}-tool`, t, t)).join("")}
+        <div class="opt-etc">${box("checkbox", `${n}-tool`, "기타", "기타")}<input type="text" data-ai="toolEtc" placeholder="도구 이름"></div>
+      </div></div>
+      <div class="ai-row"><span class="ai-k">사용 목적<small>(해당하는 것 모두)</small></span><div class="opts">
+        ${AI_PURPOSES[s].map(t=>box("checkbox", `${n}-pur`, t, t)).join("")}
+        <div class="opt-etc">${box("checkbox", `${n}-pur`, "기타", "기타")}<input type="text" data-ai="purposeEtc" placeholder="다른 목적"></div>
+      </div></div>
+      <div class="ai-row"><span class="ai-k">어떻게 활용했나요?</span>
+        <textarea class="short" data-ai="how" placeholder="무엇을 물어봤는지, AI 답을 내가 어떻게 확인하고 바꾸었는지 쓰세요."></textarea></div>
+      <h4>점검표 <small>해당 항목에 표시하고, <mark>'아니요' 항목이 있으면 제출 전에 선생님께 확인</mark>하세요.</small></h4>
+      <table class="ckl"><thead><tr><th>점검 항목</th>${CK_VALS.map(v=>`<th>${v[1]}</th>`).join("")}</tr></thead><tbody>
+        ${AI_CHECKS.map((t,i)=>`<tr><td>${i+1}. ${t}</td>${CK_VALS.map(v=>`<td class="c"><input type="radio" name="${n}-ck${i}" value="${v[0]}" aria-label="${i+1}번 ${v[1]}"></td>`).join("")}</tr>`).join("")}
+      </tbody></table>
+    </div>`;
+  $$("[data-ai]", f).forEach(el=> el.dataset.label = `${STAGE_NAMES[s].slice(0,1)} AI 기록`);
+}
+function fillAI(p, s){
+  const a = data["s"+s].ai, f = $(".ai", p), n = `s${s}`;
+  $$(`input[name="${n}-use"]`, f).forEach(r=> r.checked = r.value===a.use);
+  $$(`input[name="${n}-tool"]`, f).forEach(c=> c.checked = a.tools.includes(c.value));
+  $$(`input[name="${n}-pur"]`, f).forEach(c=> c.checked = a.purposes.includes(c.value));
+  $("[data-ai=toolEtc]", f).value = a.toolEtc||"";
+  $("[data-ai=purposeEtc]", f).value = a.purposeEtc||"";
+  $("[data-ai=how]", f).value = a.how||"";
+  AI_CHECKS.forEach((_, i)=> $$(`input[name="${n}-ck${i}"]`, f).forEach(r=> r.checked = r.value===(a.check[i]||"")));
+  showAI(p, s);
+}
+function readAI(p, s){
+  const a = data["s"+s].ai, f = $(".ai", p), n = `s${s}`;
+  const v = name => $$(`input[name="${name}"]:checked`, f).map(x=>x.value);
+  a.use = v(`${n}-use`)[0] || "";
+  a.tools = v(`${n}-tool`); a.purposes = v(`${n}-pur`);
+  a.toolEtc = $("[data-ai=toolEtc]", f).value; a.purposeEtc = $("[data-ai=purposeEtc]", f).value;
+  a.how = $("[data-ai=how]", f).value;
+  a.check = AI_CHECKS.map((_, i)=> v(`${n}-ck${i}`)[0] || "");
+  // 예전 칸(교사용 시트 호환)
+  a.none = a.use==="no";
+  a.tool = a.tools.map(t=> t==="기타" ? `기타(${a.toolEtc.trim()})` : t).join(", ");
+  showAI(p, s);
+}
+function showAI(p, s){
+  const a = data["s"+s].ai, f = $(".ai", p);
+  $(".ai-yes", f).hidden = a.use !== "yes";
+  $(".ai-no", f).hidden = a.use !== "no";
+  $$(".ckl tbody tr", f).forEach((tr, i)=> tr.classList.toggle("no", a.check[i]==="n"));
+}
+function aiWarnings(s){
+  const a = data["s"+s].ai, w = [];
+  if (!a.use) return ["AI 활용 여부(사용하지 않음 / 사용함)를 골라 주세요."];
+  if (a.use !== "yes") return w;
+  if (!a.tools.length) w.push("AI 활용 기록에 사용 도구를 표시해 주세요.");
+  if (!a.purposes.length) w.push("AI 활용 기록에 사용 목적을 표시해 주세요.");
+  const blank = AI_CHECKS.map((_, i)=>i).filter(i=>!a.check[i]).map(i=>i+1);
+  const no = AI_CHECKS.map((_, i)=>i).filter(i=>a.check[i]==="n").map(i=>i+1);
+  if (blank.length) w.push(`AI 점검표에서 표시하지 않은 항목이 있어요. (${blank.join(", ")}번)`);
+  if (no.length) w.push(`AI 점검표에 '아니요' 항목이 있어요. (${no.join(", ")}번) 제출 전에 선생님께 확인하세요.`);
+  return w;
 }
 
 /* 패널마다 AI 기록 + 저장 버튼 붙이기 */
 $$(".panel").forEach(p=>{
   const s = +p.dataset.s;
   p.appendChild($("#tplFoot").content.cloneNode(true));
-  $$("[data-ai]",p).forEach(el=> el.dataset.label = `${STAGE_NAMES[s].slice(0,1)} AI 기록`);
+  buildAI(p, s);
   p.addEventListener("input", e=>{
     const el = e.target;
     if (el.dataset.k){ setPath(el.dataset.k, el.value); }
-    if (el.dataset.ai){
-      const ai = data["s"+s].ai;
-      if (el.dataset.ai==="none"){ ai.none = el.checked; $(".ai",p).classList.toggle("off", el.checked); }
-      else ai[el.dataset.ai] = el.value;
-    }
+    if (el.closest(".ai")) readAI(p, s);
     if (el.tagName==="TEXTAREA") autoGrow(el);
     markDirty(s);
     if (s===1) updateS1Counts();
@@ -661,9 +779,7 @@ function renderS1(k, pi, focus, caret){
     row.innerHTML = `<span class="no">${i+1}</span><textarea rows="1"></textarea><button class="btn x" type="button" title="이 문장 칸 지우기">✕</button>`;
     const ta = $("textarea", row), x = $(".x", row);
     ta.value = txt;
-    ta.placeholder = k==="body"
-      ? (i===0 ? `경험 ${pi+1}: 어떤 일이 있었나요? (구체적인 일)` : i===1 ? "그 일로 느낀 점 또는 배운 점을 쓰세요." : "다음 문장을 쓰세요.")
-      : (i===0 ? `${label}의 첫 문장을 쓰세요.` : "다음 문장을 쓰세요.");
+    ta.placeholder = "";
     ta.setAttribute("aria-label", `${label} ${i+1}번 문장`);
     ta.dataset.label = `① ${label} ${i+1}번 문장`;
     x.setAttribute("aria-label", `${label} ${i+1}번 문장 칸 지우기`);
@@ -876,8 +992,7 @@ function submitWarnings(s){
     if (data.s3.edits.some(e=>e.cat && !(e.before.trim()&&e.after.trim()&&e.why.trim()))) w.push("수정 전·후·이유 중 비어 있는 칸이 있어요.");
     if (!data.s3.final.trim()) w.push("최종 영어 글이 비어 있어요.");
   }
-  const ai = data["s"+s].ai;
-  if (!ai.none && !ai.tool.trim() && !ai.how.trim()) w.push("AI 활용 기록을 쓰거나 'AI를 사용하지 않았어요'에 체크하세요.");
+  w.push(...aiWarnings(s));
   return w;
 }
 async function save(s, submit){
