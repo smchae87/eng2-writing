@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어Ⅱ 수행평가 · 한 해를 돌아보는 영어 글쓰기·발표하기</title>
+<script>
+/* ================================================================
+   ★ 선생님이 바꿀 곳은 여기 한 줄뿐입니다 ★
+   구글 Apps Script를 [배포]하고 받은 '웹 앱 URL'을
+   아래 따옴표 안에 붙여 넣으세요.  (…/exec 로 끝나는 주소)
+   비워 두면 '연습 모드'(이 기기에만 저장)로 열립니다.
+   ================================================================ */
+const API_URL = "https://script.google.com/macros/s/AKfycbyWdN0liYIgjWCoHSPLIV51hxOfBTp3bZMbYd9NMu0JPPliExQLyuHXnKzp6HLyc9cj/exec";
+</script>
+<style>
+:root{
+  --bg:#f5f3ee; --card:#fff; --ink:#1f2328; --sub:#5b616b; --line:#e3dfd6;
+  --pri:#1d5c57; --pri-soft:#e3efed; --accent:#c8553d; --warn-bg:#fff4e0; --warn:#9a5a00;
+  --ok:#1f7a45; --ok-bg:#e6f4ea; --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.top{background:var(--pri);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{flex:1;min-width:220px}
+.brand small{display:block;opacity:.8;font-size:13px}
+.brand b{font-size:19px;letter-spacing:-.3px}
+.who{display:flex;align-items:center;gap:8px;font-size:14px}
+.who[hidden]{display:none}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:700;min-height:42px}
+.btn:hover{border-color:#bdb6a8}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:#174b47}
+.btn.sub{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);min-height:34px;padding:4px 12px;font-weight:400}
+.btn.small{min-height:34px;padding:4px 12px;font-size:14px;font-weight:400}
+.btn:disabled{opacity:.5;cursor:default}
+.demo{background:#fff1c2;color:#6b4e00;text-align:center;font-size:14px;padding:6px 12px}
+.demo[hidden]{display:none}
+
+/* 로그인 */
+.login{max-width:440px;margin:36px auto;background:var(--card);border-radius:var(--radius);padding:28px 24px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.login h1{font-size:20px;margin:0 0 4px}
+.login p.lead{color:var(--sub);margin:0 0 20px;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.field label{font-weight:700;font-size:14px}
+.field input,.field select{border:1px solid #cfc9bd;border-radius:10px;padding:10px 12px;background:#fff;min-height:46px}
+.field input:focus,textarea:focus,select:focus{outline:2px solid var(--pri);outline-offset:1px;border-color:var(--pri)}
+.note{font-size:13px;color:var(--sub);background:#f3f1ec;border-radius:10px;padding:10px 12px;margin:4px 0 16px}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:8px}
+.login .btn{width:100%}
+
+/* 단계 탭 */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 14px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:72px}
+.tab .n{font-size:12px;color:var(--sub)}
+.tab .t{font-weight:700;font-size:15px;line-height:1.3}
+.tab .st{font-size:12px;margin-top:auto}
+.tab[aria-selected="true"]{border:2px solid var(--pri);background:var(--pri-soft);padding:9px 7px}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:#eee;color:#555}
+.pill.save{background:#fff2c6;color:#6b4e00}
+.pill.done{background:var(--ok-bg);color:var(--ok)}
+.pill.redo{background:#ffe3d6;color:#8a3a12}
+.pill.dirty{background:#fde2e1;color:#a02622}
+
+/* 패널 */
+.panel{background:var(--card);border-radius:var(--radius);padding:22px 20px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:24px}
+.panel[hidden]{display:none}
+.panel h2{margin:0 0 4px;font-size:20px}
+.panel .desc{margin:0 0 16px;color:var(--sub)}
+.tip{background:var(--pri-soft);border-left:4px solid var(--pri);border-radius:8px;padding:10px 14px;margin:0 0 18px;font-size:15px}
+.tip b{color:var(--pri)}
+.warnbox{background:var(--warn-bg);border-left:4px solid #e0a030;border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:#5a3d00}
+.sec{margin-bottom:18px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sec-h label,.sec-h h3{font-weight:700;font-size:16px;margin:0}
+.sec-h .cnt{font-size:13px;color:var(--sub);white-space:nowrap}
+.hint{font-size:13px;color:var(--sub);margin:-2px 0 6px}
+textarea{width:100%;border:1px solid #cfc9bd;border-radius:10px;padding:10px 12px;background:#fff;resize:vertical;min-height:90px;line-height:1.65;field-sizing:content}
+textarea.tall{min-height:180px}
+textarea.short{min-height:52px}
+textarea[readonly]{background:#f7f6f2}
+
+/* ② 짝 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed var(--line)}
+.pair:first-of-type{border-top:0}
+.ko{background:#f7f6f2;border-radius:10px;padding:10px 12px;display:flex;gap:8px;min-height:52px}
+.ko .no{flex:none;font-weight:700;color:var(--pri);font-size:14px;padding-top:1px}
+.pair textarea{min-height:52px}
+.changed{grid-column:2;font-size:12px;color:#8a3a12;margin-top:-4px}
+.group{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.group>h3{margin:0 0 4px;font-size:16px}
+.empty{color:var(--sub);font-size:15px;padding:6px 0}
+.orph{border:1px dashed #e0a030;border-radius:12px;padding:12px 14px;margin-bottom:14px;background:#fffbf2}
+.orph h3{margin:0 0 4px;font-size:15px;color:var(--warn)}
+.orph li{margin:6px 0}
+.orph .ok{color:var(--sub);font-size:13px}
+.stat{position:sticky;bottom:0;z-index:2;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:6px 0 16px;display:flex;gap:16px;flex-wrap:wrap;font-size:15px;backdrop-filter:blur(4px)}
+.stat b{color:var(--pri);font-size:18px}
+
+/* ③ */
+.joined{background:#f7f6f2;border-radius:10px;padding:12px 14px;white-space:pre-wrap;line-height:1.75;font-family:"Malgun Gothic","맑은 고딕",sans-serif}
+.edit{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.edit-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.edit-h b{color:var(--pri)}
+.edit-h select{border:1px solid #cfc9bd;border-radius:8px;padding:6px 8px;min-height:38px;background:#fff}
+.edit-h .del{margin-left:auto}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{font-size:13px;font-weight:700;color:var(--sub);display:block;margin:4px 0 2px}
+.check{border-radius:10px;padding:10px 14px;margin:4px 0 18px;font-weight:700}
+.check.ok{background:var(--ok-bg);color:var(--ok)}
+.check.no{background:#fde2e1;color:#a02622}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+
+/* AI 기록 · 저장 */
+.ai{border:1px solid #d9d3c6;border-radius:12px;padding:14px;margin:22px 0 16px;background:#fbfaf7}
+.ai legend{font-weight:700;padding:0 6px}
+.ai .privacy{background:#fde2e1;color:#8c1d18;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;margin:0 0 10px}
+.ai .chk{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer}
+.ai .chk input{width:20px;height:20px}
+.ai input[type=text]{width:100%;border:1px solid #cfc9bd;border-radius:10px;padding:10px 12px;min-height:44px;background:#fff}
+.ai.off .aifields{opacity:.45;pointer-events:none}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.actions .when{flex:1;min-width:200px;font-size:13px;color:var(--sub)}
+.actions .btn{min-width:110px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.25s;z-index:50;max-width:90vw;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.bad{background:#a02622}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
+
+@media (max-width:720px){
+  .wrap{padding:0 10px}
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .panel{padding:18px 14px 14px}
+  .pair{grid-template-columns:1fr;gap:6px}
+  .changed{grid-column:1}
+  .ba{grid-template-columns:1fr}
+  .actions .btn{flex:1}
+  .actions .when{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>연습 모드입니다 — 글이 <b>이 기기에만</b> 저장됩니다. (선생님: index.html의 API_URL을 채우면 사라져요)</div>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><small>2학년 영어Ⅱ 수행평가</small><b>한 해를 돌아보는 영어 글쓰기·발표하기</b></div>
+    <div class="who" id="who" hidden><span id="whoText"></span><button class="btn ghost" id="logoutBtn" type="button">나가기</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 로그인 -->
+  <section class="login" id="loginView">
+    <h1>접속하기</h1>
+    <p class="lead">반·번호·이름과 나만의 비밀번호 4자리를 입력하세요.</p>
+    <form id="loginForm" autocomplete="off">
+      <div class="grid2">
+        <div class="field"><label for="inCls">반</label><input id="inCls" type="number" inputmode="numeric" min="1" max="30" required placeholder="예: 3"></div>
+        <div class="field"><label for="inNum">번호</label><input id="inNum" type="number" inputmode="numeric" min="1" max="60" required placeholder="예: 15"></div>
+      </div>
+      <div class="field"><label for="inName">이름</label><input id="inName" type="text" maxlength="20" required placeholder="예: 홍길동"></div>
+      <div class="field"><label for="inPw">비밀번호 (숫자 4자리)</label><input id="inPw" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"></div>
+      <div class="note">처음 접속하면 지금 입력한 4자리가 <b>내 비밀번호</b>가 됩니다. 잊지 않게 꼭 기억해 두세요.<br>비밀번호를 잊었으면 선생님께 말씀하세요.</div>
+      <div class="err" id="loginErr" role="alert"></div>
+      <button class="btn pri" id="loginBtn" type="submit">접속하기</button>
+    </form>
+  </section>
+
+  <!-- 작업 화면 -->
+  <section id="appView" hidden>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-s="1" type="button"><span class="n">1차시</span><span class="t">① 한글 초안</span><span class="st"></span></button>
+      <button class="tab" role="tab" data-s="2" type="button"><span class="n">2차시</span><span class="t">② 영어로 옮기기</span><span class="st"></span></button>
+      <button class="tab" role="tab" data-s="3" type="button"><span class="n">3차시</span><span class="t">③ 고쳐쓰기</span><span class="st"></span></button>
+      <button class="tab" role="tab" data-s="4" type="button"><span class="n">4차시</span><span class="t">④ 발표 대본</span><span class="st"></span></button>
+    </div>
+
+    <!-- ① -->
+    <div class="panel" id="p1" data-s="1" hidden>
+      <h2>① 한글 초안</h2>
+      <p class="desc">올해 나의 한 해를 돌아보며 서론·본론·결론으로 나누어 한글로 써 봅시다.</p>
+      <div class="tip">💡 <b>한 문장에 한 생각만!</b> 문장이 끝나면 꼭 마침표(.)를 찍으세요.<br>다음 시간에 마침표를 기준으로 문장을 나누어 한 문장씩 영어로 옮깁니다. 짧고 분명한 문장일수록 영어로 옮기기 쉬워요.</div>
+      <div class="sec">
+        <div class="sec-h"><label for="s1intro">서론</label><span class="cnt" data-cnt="intro"></span></div>
+        <p class="hint">올해 나는 어떤 한 해를 보냈나요? 글 전체의 중심 생각을 소개해요.</p>
+        <textarea id="s1intro" data-k="s1.intro" data-label="① 서론"></textarea>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><label for="s1body">본론</label><span class="cnt" data-cnt="body"></span></div>
+        <p class="hint">기억에 남는 일, 그때의 생각·느낌, 그 일로 배우거나 달라진 점을 구체적으로 써요.</p>
+        <textarea id="s1body" class="tall" data-k="s1.body" data-label="① 본론"></textarea>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><label for="s1concl">결론</label><span class="cnt" data-cnt="concl"></span></div>
+        <p class="hint">한 해를 정리하며 느낀 점과 내년의 다짐을 써요.</p>
+        <textarea id="s1concl" data-k="s1.concl" data-label="① 결론"></textarea>
+      </div>
+    </div>
+
+    <!-- ② -->
+    <div class="panel" id="p2" data-s="2" hidden>
+      <h2>② 영어로 옮기기</h2>
+      <p class="desc">①에서 쓴 한글 글을 마침표 기준으로 한 문장씩 나누었어요. 한글 문장 옆 칸에 영어로 옮겨 쓰세요.</p>
+      <div class="tip">💡 ①의 글을 고치면 이 화면의 한글 문장도 자동으로 바뀝니다. 이미 쓴 영어는 같은 문장 옆에 그대로 남아요.</div>
+      <div id="pairsBox"></div>
+      <div class="stat"><span>영어 단어 수 <b id="s2words">0</b></span><span>영어로 옮긴 문장 <b id="s2filled">0</b> / <span id="s2total">0</span></span></div>
+    </div>
+
+    <!-- ③ -->
+    <div class="panel" id="p3" data-s="3" hidden>
+      <h2>③ 고쳐쓰기</h2>
+      <p class="desc">②에서 옮긴 영어 글을 다시 읽고 고칠 부분을 찾아, 고치기 전·후와 이유를 기록하세요.</p>
+      <div class="sec">
+        <div class="sec-h"><h3>② 나의 영어 글 (이어 붙인 글)</h3><span class="cnt" id="s3srcWords"></span></div>
+        <div class="joined" id="s3src"></div>
+      </div>
+      <div class="tip">💡 고친 부분마다 <b>범주</b>를 고르세요: <b>문법</b>(시제·수 일치 등) · <b>문장구조</b>(어순·문장 연결) · <b>어휘</b>(더 알맞은 단어) · <b>응집성</b>(글의 흐름·연결 표현).<br><b>서로 다른 범주 2개 이상</b>이 들어가야 해요.</div>
+      <div id="editsBox"></div>
+      <div class="row-btns"><button class="btn small" type="button" id="addEdit">＋ 수정 기록 추가</button></div>
+      <div class="check" id="catCheck"></div>
+      <div class="sec">
+        <div class="sec-h"><label for="s3final">최종 영어 글</label><span class="cnt" id="s3finalWords"></span></div>
+        <p class="hint">고친 내용을 반영한 완성 글을 쓰세요. 아래 버튼으로 ②의 글을 먼저 옮겨 온 뒤 고쳐도 좋아요.</p>
+        <div class="row-btns"><button class="btn small" type="button" id="copyS2">② 영어 글 가져오기</button></div>
+        <textarea id="s3final" class="tall" data-k="s3.final" data-label="③ 최종 영어 글"></textarea>
+      </div>
+    </div>
+
+    <!-- ④ -->
+    <div class="panel" id="p4" data-s="4" hidden>
+      <h2>④ 발표 대본</h2>
+      <p class="desc">③의 최종 영어 글을 불러와 친구들 앞에서 말하기 좋게 다듬으세요.</p>
+      <div class="tip">💡 발표용으로 다듬기: 너무 긴 문장은 둘로 나누기 · 청중에게 질문 던지기 (예: <i>Have you ever …?</i>) · 끊어 읽을 곳에 / 표시하기 · 강조할 단어 정하기</div>
+      <div class="row-btns"><button class="btn small" type="button" id="loadS3">③ 최종 글 불러오기</button></div>
+      <div class="sec">
+        <div class="sec-h"><label for="s4script">발표 대본</label><span class="cnt" id="s4words"></span></div>
+        <textarea id="s4script" class="tall" data-k="s4.script" data-label="④ 발표 대본"></textarea>
+      </div>
+    </div>
+
+    <!-- 모든 탭 공통 (스크립트로 각 패널에 붙임) -->
+    <template id="tplFoot">
+      <fieldset class="ai">
+        <legend>🤖 AI 활용 기록</legend>
+        <p class="privacy">⚠ AI에 이름·학번·학교명 등 개인정보를 절대 입력하지 마세요.</p>
+        <label class="chk"><input type="checkbox" data-ai="none"> 이번 단계에서 AI를 사용하지 않았어요</label>
+        <div class="aifields">
+          <div class="field"><label>사용한 AI 도구</label><input type="text" data-ai="tool" placeholder="예: ChatGPT, 파파고, 뤼튼 …"></div>
+          <div class="field" style="margin-bottom:0"><label>어떻게 활용했나요?</label>
+            <textarea class="short" data-ai="how" placeholder="무엇을 물어봤는지, 어떤 도움을 받았는지, AI 답을 내가 어떻게 바꾸었는지 쓰세요."></textarea></div>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <span class="when"></span>
+        <button class="btn" type="button" data-act="save">임시저장</button>
+        <button class="btn sub" type="button" data-act="submit">제출</button>
+      </div>
+    </template>
+  </section>
+</main>
+<footer>글을 쓰다가 자주 [임시저장]을 눌러 주세요. 제출한 뒤에도 고쳐서 다시 제출할 수 있어요.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------------- 기본 설정 ---------------- */
+const SECS = [["intro","서론"],["body","본론"],["concl","결론"]];
+const CATS = ["문법","문장구조","어휘","응집성"];
+const STAGE_NAMES = {1:"① 한글 초안",2:"② 영어로 옮기기",3:"③ 고쳐쓰기",4:"④ 발표 대본"};
+const DEMO = !/^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL.trim());
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+let cred = null;          // {cls,num,name,pw}
+let data = null;          // 학생 글 전체
+let meta = {};            // 단계별 저장·제출 시각 (서버가 기록)
+let dirty = {1:false,2:false,3:false,4:false};
+let pasteLog = [];        // 붙여넣기 기록(교사용 시트로만 보냄, 화면에 표시 안 함)
+let cur = 1;
+let busy = false;
+
+function emptyAI(){ return {none:false, tool:"", how:""}; }
+function emptyData(){
+  return {
+    s1:{intro:"",body:"",concl:"",ai:emptyAI()},
+    s2:{pairs:{intro:[],body:[],concl:[]}, src:null, orphans:[], ai:emptyAI()},
+    s3:{edits:[{cat:"",before:"",after:"",why:""},{cat:"",before:"",after:"",why:""}], final:"", ai:emptyAI()},
+    s4:{script:"", ai:emptyAI()}
+  };
+}
+function normalize(d){
+  const e = emptyData();
+  d = d && typeof d === "object" ? d : {};
+  for (const k of ["s1","s2","s3","s4"]) d[k] = Object.assign({}, e[k], d[k]||{}), d[k].ai = Object.assign(emptyAI(), d[k].ai||{});
+  d.s2.pairs = Object.assign({intro:[],body:[],concl:[]}, d.s2.pairs||{});
+  if (!Array.isArray(d.s2.orphans)) d.s2.orphans = [];
+  if (!Array.isArray(d.s3.edits) || !d.s3.edits.length) d.s3.edits = e.s3.edits;
+  return d;
+}
+
+/* ---------------- 글 처리 도우미 ---------------- */
+function splitSentences(t){
+  return String(t||"").replace(/\r/g,"")
+    .replace(/([.!?。…]+["'”’)\]]*)(?=\s|$)/g, "$1\n")
+    .split(/\n+/).map(s=>s.trim()).filter(Boolean);
+}
+function wordCount(t){ return (String(t||"").match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g)||[]).length; }
+function s2Joined(){
+  return SECS.map(([k])=> (data.s2.pairs[k]||[]).map(p=>(p.en||"").trim()).filter(Boolean).join(" ")).filter(Boolean).join("\n\n");
+}
+function fmtTime(s){ // "2026-12-09 14:03:22" → "12/09 14:03"
+  if (!s) return "";
+  const m = String(s).match(/^\d{4}-(\d\d)-(\d\d) (\d\d:\d\d)/);
+  return m ? `${m[1]}/${m[2]} ${m[3]}` : s;
+}
+function stageStatus(s){
+  const m = meta["s"+s] || {};
+  if (!m.savedAt) return {txt:"아직 저장 전", cls:""};
+  if (m.submittedAt) return m.savedAt > m.submittedAt ? {txt:"제출 후 수정 중", cls:"redo"} : {txt:"제출 완료", cls:"done"};
+  return {txt:"임시저장", cls:"save"};
+}
+function autoGrow(el){
+  if (CSS.supports && CSS.supports("field-sizing","content")) return;
+  el.style.height = "auto"; el.style.height = (el.scrollHeight + 2) + "px";
+}
+
+/* ---------------- 서버 통신 ---------------- */
+async function api(body){
+  if (DEMO) return demoApi(body);
+  const ctl = new AbortController(); const tm = setTimeout(()=>ctl.abort(), 30000);
+  try{
+    const r = await fetch(API_URL.trim(), {method:"POST", body:JSON.stringify(body), signal:ctl.signal});
+    return await r.json();
+  } catch(e){
+    return {ok:false, msg:"인터넷 연결이 불안정해요. 잠시 뒤 다시 눌러 주세요."};
+  } finally { clearTimeout(tm); }
+}
+/* 연습 모드: 서버 대신 이 기기의 저장 공간 사용 */
+function demoApi(b){
+  return new Promise(res=>setTimeout(()=>{
+    const db = JSON.parse(localStorage.getItem("eng2w-demo-db")||"{}");
+    const key = b.cls+"-"+b.num;
+    const now = new Date(Date.now()+9*3600e3).toISOString().replace("T"," ").slice(0,19);
+    let r = db[key];
+    if (!r){ r = db[key] = {name:b.name, pw:b.pw, data:null, meta:{}}; }
+    else if (r.name !== b.name) return res({ok:false, msg:"이 반·번호는 다른 이름으로 등록되어 있어요."});
+    else if (r.pw !== b.pw) return res({ok:false, msg:"비밀번호가 맞지 않아요."});
+    if (b.action === "save"){
+      for (const st of b.stages||[b.stage]){ const x = r.meta["s"+st] = r.meta["s"+st] || {}; x.savedAt = now; }
+      const m = r.meta["s"+b.stage];
+      if (b.submit){ m.submittedAt = now; m.submitCount = (m.submitCount||0)+1; }
+      r.data = b.data; r.paste = (r.paste||[]).concat(b.paste||[]);
+    }
+    localStorage.setItem("eng2w-demo-db", JSON.stringify(db));
+    res({ok:true, data:r.data, meta:r.meta, first: b.action==="login" && !r.data && !Object.keys(r.meta).length});
+  }, 250));
+}
+
+/* ---------------- 로그인 ---------------- */
+$("#loginForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const c = {cls:+$("#inCls").value, num:+$("#inNum").value, name:$("#inName").value.replace(/\s+/g,""), pw:$("#inPw").value.trim()};
+  const err = $("#loginErr");
+  if (!(c.cls>=1 && c.cls<=30)) return err.textContent = "반을 숫자로 입력하세요.";
+  if (!(c.num>=1 && c.num<=60)) return err.textContent = "번호를 숫자로 입력하세요.";
+  if (!c.name) return err.textContent = "이름을 입력하세요.";
+  if (!/^\d{4}$/.test(c.pw)) return err.textContent = "비밀번호는 숫자 4자리예요.";
+  err.textContent = ""; $("#loginBtn").disabled = true; $("#loginBtn").textContent = "접속 중…";
+  const r = await api(Object.assign({action:"login"}, c));
+  $("#loginBtn").disabled = false; $("#loginBtn").textContent = "접속하기";
+  if (!r.ok) return err.textContent = r.msg || "접속하지 못했어요.";
+  cred = c; sessionStorage.setItem("eng2w-cred", JSON.stringify(c));
+  enterApp(r);
+});
+
+function enterApp(r){
+  data = normalize(r.data); meta = r.meta || {};
+  // 이 기기에 저장되지 못한 글이 남아 있으면 되살릴지 묻기
+  const bk = localStorage.getItem(backupKey());
+  if (bk){
+    try{
+      const b = JSON.parse(bk);
+      if (JSON.stringify(b.data) !== JSON.stringify(data) && confirm("이 기기에 아직 저장하지 못한 글이 남아 있어요.\n그 글을 불러올까요?\n\n[확인] 불러오기   [취소] 서버에 저장된 글 쓰기")){
+        data = normalize(b.data); for (const s of b.dirty||[]) dirty[s] = true;
+      } else localStorage.removeItem(backupKey());
+    }catch(e){ localStorage.removeItem(backupKey()); }
+  }
+  $("#loginView").hidden = true; $("#appView").hidden = false;
+  $("#who").hidden = false; $("#whoText").textContent = `${cred.cls}반 ${cred.num}번 ${cred.name}`;
+  fillAll();
+  const first = [1,2,3,4].find(s=>!(meta["s"+s]||{}).submittedAt) || 4;
+  showTab(first);
+  if (r.first) toast("처음 오셨군요! 방금 입력한 4자리가 비밀번호로 정해졌어요.");
+}
+$("#logoutBtn").addEventListener("click", ()=>{
+  if (Object.values(dirty).some(Boolean) && !confirm("저장하지 않은 글이 있어요. 그래도 나갈까요?\n(이 기기에는 임시로 남아 있어요)")) return;
+  sessionStorage.removeItem("eng2w-cred"); location.reload();
+});
+
+/* ---------------- 화면 채우기 ---------------- */
+function getPath(p){ return p.split(".").reduce((o,k)=>o[k], data); }
+function setPath(p,v){ const ks = p.split("."); const last = ks.pop(); ks.reduce((o,k)=>o[k], data)[last] = v; }
+
+function fillAll(){
+  $$("[data-k]").forEach(el=>{ el.value = getPath(el.dataset.k) || ""; autoGrow(el); });
+  $$(".panel").forEach(p=>{
+    const s = p.dataset.s, ai = data["s"+s].ai;
+    $("[data-ai=none]",p).checked = !!ai.none; $("[data-ai=tool]",p).value = ai.tool||""; $("[data-ai=how]",p).value = ai.how||"";
+    $(".ai",p).classList.toggle("off", !!ai.none);
+  });
+  updateS1Counts(); reconcileS2(); renderS2(); renderS3(); updateS4(); refreshStatus();
+}
+
+/* 패널마다 AI 기록 + 저장 버튼 붙이기 */
+$$(".panel").forEach(p=>{
+  const s = +p.dataset.s;
+  p.appendChild($("#tplFoot").content.cloneNode(true));
+  $$("[data-ai]",p).forEach(el=> el.dataset.label = `${STAGE_NAMES[s].slice(0,1)} AI 기록`);
+  p.addEventListener("input", e=>{
+    const el = e.target;
+    if (el.dataset.k){ setPath(el.dataset.k, el.value); }
+    if (el.dataset.ai){
+      const ai = data["s"+s].ai;
+      if (el.dataset.ai==="none"){ ai.none = el.checked; $(".ai",p).classList.toggle("off", el.checked); }
+      else ai[el.dataset.ai] = el.value;
+    }
+    if (el.tagName==="TEXTAREA") autoGrow(el);
+    markDirty(s);
+    if (s===1) updateS1Counts();
+    if (s===3) updateS3Counts();
+    if (s===4) updateS4();
+  });
+  $("[data-act=save]",p).addEventListener("click", ()=>save(s,false));
+  $("[data-act=submit]",p).addEventListener("click", ()=>save(s,true));
+});
+
+/* 탭 */
+$$(".tab").forEach(t=>t.addEventListener("click", ()=>showTab(+t.dataset.s)));
+function showTab(s){
+  cur = s;
+  $$(".tab").forEach(t=>t.setAttribute("aria-selected", +t.dataset.s===s ? "true":"false"));
+  $$(".panel").forEach(p=>p.hidden = +p.dataset.s!==s);
+  if (s===2){ reconcileS2(); renderS2(); }
+  if (s===3) renderS3();
+  if (s===4) updateS4();
+  $$(`#p${s} textarea`).forEach(autoGrow);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function refreshStatus(){
+  $$(".tab").forEach(t=>{
+    const s = +t.dataset.s, st = stageStatus(s);
+    t.querySelector(".st").innerHTML = dirty[s] ? `<span class="pill dirty">● 저장 안 됨</span>` : `<span class="pill ${st.cls}">${st.txt}</span>`;
+  });
+  $$(".panel").forEach(p=>{
+    const m = meta["s"+p.dataset.s] || {};
+    const parts = [];
+    parts.push(m.savedAt ? `마지막 저장 ${fmtTime(m.savedAt)}` : "아직 저장하지 않았어요");
+    if (m.submittedAt) parts.push(`제출 ${fmtTime(m.submittedAt)}${m.submitCount>1 ? ` (${m.submitCount}번째)` : ""}`);
+    if (dirty[p.dataset.s]) parts.push("✏️ 고친 내용이 아직 저장되지 않았어요");
+    $(".when",p).textContent = parts.join(" · ");
+  });
+}
+
+/* 고친 뒤 저장 안 한 내용: 이 기기에도 잠깐 보관(인터넷 끊김 대비) */
+function backupKey(){ return cred ? `eng2w-backup-${cred.cls}-${cred.num}` : ""; }
+let bkTimer = null;
+function markDirty(s){
+  if (!dirty[s]){ dirty[s] = true; refreshStatus(); }
+  clearTimeout(bkTimer);
+  bkTimer = setTimeout(()=>{
+    try{ localStorage.setItem(backupKey(), JSON.stringify({data, dirty:Object.keys(dirty).filter(k=>dirty[k]).map(Number), at:Date.now()})); }catch(e){}
+  }, 800);
+}
+window.addEventListener("beforeunload", e=>{ if (cred && Object.values(dirty).some(Boolean)){ e.preventDefault(); e.returnValue = ""; } });
+
+/* 붙여넣기 기록 — 학생 화면엔 아무 표시 없음, 다음 저장 때 교사용 시트로 전달 */
+document.addEventListener("paste", e=>{
+  const el = e.target.closest && e.target.closest("textarea, input");
+  if (!el || !cred) return;
+  const panel = el.closest(".panel"); if (!panel) return;
+  const txt = (e.clipboardData && e.clipboardData.getData("text")) || "";
+  pasteLog.push({stage:+panel.dataset.s, field: el.dataset.label || "기타 칸", chars: txt.length});
+  markDirty(+panel.dataset.s);
+}, true);
+
+/* ---------------- ① ---------------- */
+function updateS1Counts(){
+  for (const [k] of SECS){
+    const t = data.s1[k] || "";
+    $(`[data-cnt=${k}]`).textContent = `${t.replace(/\s/g,"").length}자 · ${splitSentences(t).length}문장`;
+  }
+}
+
+/* ---------------- ② ---------------- */
+function reconcileS2(){
+  const src = {intro:data.s1.intro, body:data.s1.body, concl:data.s1.concl};
+  if (data.s2.src && JSON.stringify(data.s2.src) === JSON.stringify(src)) return;
+  let changedAny = false;
+  for (const [k] of SECS){
+    const prev = data.s2.pairs[k] || [];
+    const used = prev.map(()=>false);
+    const next = splitSentences(src[k]).map(ko=>({ko, en:""}));
+    next.forEach(n=>{ const j = prev.findIndex((p,i)=>!used[i] && p.ko===n.ko); if (j>=0){ used[j]=true; n.en = prev[j].en||""; if (prev[j].changed) n.changed = true; } });
+    next.forEach((n,i)=>{ if (!n.en && prev[i] && !used[i] && (prev[i].en||"").trim()){ used[i]=true; n.en = prev[i].en; n.changed = true; } });
+    prev.forEach((p,i)=>{ if (!used[i] && (p.en||"").trim()) data.s2.orphans.push({ko:p.ko, en:p.en}); });
+    if (JSON.stringify(prev) !== JSON.stringify(next)) changedAny = true;
+    data.s2.pairs[k] = next;
+  }
+  const hadSrc = !!data.s2.src;
+  data.s2.src = src;
+  if (changedAny && hadSrc) markDirty(2);
+}
+function renderS2(){
+  const box = $("#pairsBox"); box.innerHTML = "";
+  let total = 0;
+  for (const [k, label] of SECS){
+    const g = document.createElement("div"); g.className = "group";
+    g.innerHTML = `<h3>${label}</h3>`;
+    const list = data.s2.pairs[k] || [];
+    if (!list.length) g.insertAdjacentHTML("beforeend", `<div class="empty">① 한글 초안의 ${label}을(를) 먼저 써 주세요.</div>`);
+    list.forEach((p, i)=>{
+      total++;
+      const row = document.createElement("div"); row.className = "pair";
+      const ko = document.createElement("div"); ko.className = "ko";
+      ko.innerHTML = `<span class="no">${i+1}</span><span></span>`; ko.lastChild.textContent = p.ko;
+      const ta = document.createElement("textarea");
+      ta.value = p.en || ""; ta.placeholder = "영어로 옮겨 쓰세요"; ta.lang = "en"; ta.spellcheck = false;
+      ta.setAttribute("aria-label", `${label} ${i+1}번 문장 영어`);
+      ta.dataset.label = `② ${label} ${i+1}번 영어`;
+      ta.addEventListener("input", ()=>{ p.en = ta.value; if (p.changed){ delete p.changed; row.querySelector(".changed")?.remove(); } autoGrow(ta); markDirty(2); updateS2Counts(); });
+      row.append(ko, ta);
+      if (p.changed) row.insertAdjacentHTML("beforeend", `<div class="changed">↑ 한글 문장이 바뀌었어요. 영어도 맞게 고쳤는지 확인하세요.</div>`);
+      g.appendChild(row);
+      requestAnimationFrame(()=>autoGrow(ta));
+    });
+    box.appendChild(g);
+  }
+  const orph = data.s2.orphans.filter(o=>(o.en||"").trim());
+  if (orph.length){
+    const o = document.createElement("div"); o.className = "orph";
+    o.innerHTML = `<h3>📦 짝을 잃은 영어 문장 (${orph.length})</h3><div class="ok">①에서 한글 문장을 지우거나 크게 고쳐서 짝이 없어진 영어 문장이에요. 필요하면 복사해서 위 칸에 다시 쓰고, 필요 없으면 지우세요.</div><ol></ol>`;
+    orph.forEach(item=>{
+      const li = document.createElement("li");
+      li.innerHTML = `<div class="ok"></div><div></div><button class="btn small" type="button">지우기</button>`;
+      li.children[0].textContent = "한글: " + item.ko; li.children[1].textContent = item.en;
+      li.children[2].addEventListener("click", ()=>{ data.s2.orphans = data.s2.orphans.filter(x=>x!==item); markDirty(2); renderS2(); });
+      $("ol",o).appendChild(li);
+    });
+    box.appendChild(o);
+  }
+  $("#s2total").textContent = total;
+  updateS2Counts();
+}
+function updateS2Counts(){
+  let w = 0, f = 0;
+  for (const [k] of SECS) for (const p of data.s2.pairs[k]||[]){ w += wordCount(p.en); if ((p.en||"").trim()) f++; }
+  $("#s2words").textContent = w; $("#s2filled").textContent = f;
+}
+
+/* ---------------- ③ ---------------- */
+function renderS3(){
+  const j = s2Joined();
+  $("#s3src").textContent = j || "아직 ②에서 영어로 옮긴 문장이 없어요.";
+  $("#s3srcWords").textContent = `${wordCount(j)}단어`;
+  const box = $("#editsBox"); box.innerHTML = "";
+  data.s3.edits.forEach((ed, i)=>{
+    const d = document.createElement("div"); d.className = "edit";
+    d.innerHTML = `<div class="edit-h"><b>수정 ${i+1}</b>
+        <select aria-label="수정 ${i+1} 범주"><option value="">범주 고르기</option>${CATS.map(c=>`<option>${c}</option>`).join("")}</select>
+        <button class="btn small del" type="button">삭제</button></div>
+      <div class="ba"><div><span class="mini">수정 전</span><textarea class="short" data-f="before"></textarea></div>
+      <div><span class="mini">수정 후</span><textarea class="short" data-f="after"></textarea></div></div>
+      <span class="mini">수정 이유</span><textarea class="short" data-f="why" placeholder="왜 이렇게 고쳤나요?"></textarea>`;
+    const sel = $("select",d); sel.value = ed.cat || "";
+    sel.addEventListener("change", ()=>{ ed.cat = sel.value; markDirty(3); updateCatCheck(); });
+    $$("textarea",d).forEach(ta=>{
+      const f = ta.dataset.f; ta.value = ed[f] || "";
+      ta.dataset.label = `③ 수정${i+1} ${({before:"수정 전",after:"수정 후",why:"수정 이유"})[f]}`;
+      ta.addEventListener("input", ()=>{ ed[f] = ta.value; autoGrow(ta); markDirty(3); });
+      requestAnimationFrame(()=>autoGrow(ta));
+    });
+    $(".del",d).addEventListener("click", ()=>{
+      if ((ed.before||ed.after||ed.why) && !confirm(`수정 ${i+1}을(를) 지울까요?`)) return;
+      data.s3.edits.splice(i,1); if (!data.s3.edits.length) data.s3.edits.push({cat:"",before:"",after:"",why:""});
+      markDirty(3); renderS3();
+    });
+    box.appendChild(d);
+  });
+  $("#s3final").value = data.s3.final || ""; autoGrow($("#s3final"));
+  updateCatCheck(); updateS3Counts();
+}
+function usedCats(){ return [...new Set(data.s3.edits.map(e=>e.cat).filter(Boolean))]; }
+function updateCatCheck(){
+  const u = usedCats(), el = $("#catCheck");
+  if (u.length >= 2){ el.className = "check ok"; el.textContent = `✓ 서로 다른 범주 ${u.length}개 (${u.join(", ")}) — 조건을 채웠어요!`; }
+  else { el.className = "check no"; el.textContent = `⚠ 서로 다른 범주를 2개 이상 골라야 해요. (지금 ${u.length}개${u.length?": "+u.join(", "):""})`; }
+}
+function updateS3Counts(){ $("#s3finalWords").textContent = `${wordCount(data.s3.final)}단어`; }
+$("#addEdit").addEventListener("click", ()=>{ data.s3.edits.push({cat:"",before:"",after:"",why:""}); markDirty(3); renderS3(); $$("#editsBox .edit").pop().scrollIntoView({behavior:"smooth", block:"center"}); });
+$("#copyS2").addEventListener("click", ()=>{
+  const j = s2Joined(); if (!j) return toast("②에서 옮긴 영어 문장이 아직 없어요.", true);
+  if (data.s3.final.trim() && !confirm("최종 영어 글 칸에 이미 쓴 내용이 있어요.\n②의 글로 바꿔 넣을까요? (지금 칸의 내용은 사라져요)")) return;
+  data.s3.final = j; $("#s3final").value = j; autoGrow($("#s3final")); updateS3Counts(); markDirty(3);
+});
+
+/* ---------------- ④ ---------------- */
+function updateS4(){
+  const w = wordCount(data.s4.script);
+  const sec = Math.round(w / 120 * 60);
+  $("#s4words").textContent = `${w}단어 · 예상 발표 시간 약 ${Math.floor(sec/60)}분 ${sec%60}초`;
+}
+$("#loadS3").addEventListener("click", ()=>{
+  const f = (data.s3.final||"").trim(); if (!f) return toast("③의 최종 영어 글이 아직 비어 있어요.", true);
+  if (data.s4.script.trim() && !confirm("발표 대본 칸에 이미 쓴 내용이 있어요.\n③의 최종 글로 바꿔 넣을까요? (지금 칸의 내용은 사라져요)")) return;
+  data.s4.script = f; $("#s4script").value = f; autoGrow($("#s4script")); updateS4(); markDirty(4);
+});
+
+/* ---------------- 저장 · 제출 ---------------- */
+function submitWarnings(s){
+  const w = [];
+  if (s===1){ for (const [k,l] of SECS) if (!data.s1[k].trim()) w.push(`${l} 칸이 비어 있어요.`); }
+  if (s===2){
+    let t=0,f=0; for (const [k] of SECS) for (const p of data.s2.pairs[k]) { t++; if (p.en.trim()) f++; }
+    if (!t) w.push("영어로 옮길 문장이 없어요. ①을 먼저 써 주세요.");
+    else if (f<t) w.push(`아직 영어로 옮기지 않은 문장이 ${t-f}개 있어요.`);
+  }
+  if (s===3){
+    if (usedCats().length<2) w.push("서로 다른 범주가 2개 이상이 아니에요.");
+    if (data.s3.edits.some(e=>e.cat && !(e.before.trim()&&e.after.trim()&&e.why.trim()))) w.push("수정 전·후·이유 중 비어 있는 칸이 있어요.");
+    if (!data.s3.final.trim()) w.push("최종 영어 글이 비어 있어요.");
+  }
+  if (s===4 && !data.s4.script.trim()) w.push("발표 대본이 비어 있어요.");
+  const ai = data["s"+s].ai;
+  if (!ai.none && !ai.tool.trim() && !ai.how.trim()) w.push("AI 활용 기록을 쓰거나 'AI를 사용하지 않았어요'에 체크하세요.");
+  return w;
+}
+async function save(s, submit){
+  if (busy) return;
+  if (submit){
+    const w = submitWarnings(s);
+    const msg = (w.length ? "확인해 주세요:\n- " + w.join("\n- ") + "\n\n그래도 " : "") +
+      `${STAGE_NAMES[s]}을(를) 제출할까요?\n제출 시각이 기록돼요. 제출한 뒤에도 고쳐서 다시 제출할 수 있어요.`;
+    if (!confirm(msg)) return;
+  }
+  busy = true;
+  const btns = $$(`#p${s} [data-act]`); btns.forEach(b=>b.disabled = true);
+  const label = submit ? "제출" : "임시저장";
+  $(`#p${s} [data-act=${submit?"submit":"save"}]`).textContent = "저장 중…";
+  const sentPaste = pasteLog.slice();
+  const stages = [...new Set([s].concat([1,2,3,4].filter(k=>dirty[k])))];   // 고친 단계는 모두 저장 시각 기록
+  const r = await api({action:"save", cls:cred.cls, num:cred.num, name:cred.name, pw:cred.pw, stage:s, stages, submit, data, paste:sentPaste});
+  btns.forEach(b=>b.disabled = false);
+  $(`#p${s} [data-act=save]`).textContent = "임시저장"; $(`#p${s} [data-act=submit]`).textContent = "제출";
+  busy = false;
+  if (!r.ok) return toast((r.msg||"저장하지 못했어요.") + " (쓴 글은 이 기기에 임시로 남아 있어요)", true);
+  pasteLog = pasteLog.slice(sentPaste.length);
+  meta = r.meta || meta;
+  for (const k in dirty) dirty[k] = false;   // 서버에는 전체 글이 저장되므로 모두 저장된 상태
+  localStorage.removeItem(backupKey());
+  refreshStatus();
+  toast(`${STAGE_NAMES[s]} ${label} 완료! (${fmtTime((meta["s"+s]||{})[submit?"submittedAt":"savedAt"])})`);
+}
+
+/* ---------------- 알림 ---------------- */
+let toastTimer = null;
+function toast(msg, bad){
+  const t = $("#toast"); t.textContent = msg; t.classList.toggle("bad", !!bad); t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), bad ? 5000 : 3000);
+}
+
+/* ---------------- 시작 ---------------- */
+$("#demoBar").hidden = !DEMO;
+(async ()=>{
+  const c = sessionStorage.getItem("eng2w-cred");
+  if (!c) return;
+  try{
+    cred = JSON.parse(c);
+    $("#inCls").value = cred.cls; $("#inNum").value = cred.num; $("#inName").value = cred.name;
+    const r = await api(Object.assign({action:"login"}, cred));
+    if (r.ok) enterApp(r); else { cred = null; sessionStorage.removeItem("eng2w-cred"); }
+  }catch(e){ cred = null; }
+})();
+</script>
+</body>
+</html>
