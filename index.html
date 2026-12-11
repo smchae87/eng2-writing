@@ -58,7 +58,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;paddi
 .login .btn{width:100%}
 
 /* 단계 탭 */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 14px}
 .tab{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:72px}
 .tab .n{font-size:12px;color:var(--sub)}
 .tab .t{font-weight:700;font-size:15px;line-height:1.3}
@@ -87,6 +87,21 @@ textarea{width:100%;border:1px solid #cfc9bd;border-radius:10px;padding:10px 12p
 textarea.tall{min-height:180px}
 textarea.short{min-height:52px}
 textarea[readonly]{background:#f7f6f2}
+
+/* 채점 기준 */
+.rubric{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.06);margin:18px 0 0}
+.rubric summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--pri)}
+.rubric summary span{font-weight:400;font-size:14px;color:var(--sub)}
+.rb{padding:0 16px 14px}
+.rb table{width:100%;border-collapse:collapse;font-size:14px}
+.rb th,.rb td{border:1px solid var(--line);padding:6px 8px;vertical-align:middle;text-align:left}
+.rb thead th{background:var(--pri);color:#fff;text-align:center;font-size:13px}
+.rb tr.grp th{background:#f3f1ec;color:var(--ink);font-size:15px;padding:8px 10px;border-top:2px solid #cfc9bd}
+.rb tr.grp small{font-weight:400;color:var(--sub);font-size:13px}
+.rb .lv{text-align:center;font-weight:700;width:44px;color:var(--pri)}
+.rb .pt{text-align:center;width:48px;font-weight:700}
+.rb-note{margin:10px 0 0;padding-left:20px;font-size:13px;color:var(--sub)}
+.pick{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:0 8px;margin-right:4px}
 
 /* ① 한 문장씩 */
 .rows{display:flex;flex-direction:column;gap:8px}
@@ -163,7 +178,9 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
 
 @media (max-width:720px){
   .wrap{padding:0 10px}
-  .tabs{grid-template-columns:repeat(2,1fr)}
+  .tabs{gap:6px}
+  .tab{padding:8px 6px}
+  .tab .t{font-size:14px}
   .panel{padding:18px 14px 14px}
   .pair{grid-template-columns:1fr;gap:6px}
   .changed,.multi-en{grid-column:1}
@@ -203,21 +220,63 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
 
   <!-- 작업 화면 -->
   <section id="appView" hidden>
+    <details class="rubric">
+      <summary>📋 채점 기준 보기 <span>(100점 · 수행평가 15%)</span></summary>
+      <div class="rb">
+        <table>
+          <thead><tr><th>수준</th><th>수행 수준</th><th>배점</th></tr></thead>
+          <tbody>
+            <tr class="grp"><th colspan="3">글의 구성 및 내용 충실도 <small>(30점)</small></th></tr>
+            <tr><td class="lv">A</td><td>한 해의 반성과 성장을 담은 주제가 돋보이며 서론-본론-결론의 단락 구조가 매우 탄탄하고 설득력 있음.</td><td class="pt">30</td></tr>
+            <tr><td class="lv">B</td><td>자신의 경험과 느낌을 구체적으로 서술하였으며 글의 흐름과 단락 구분이 대체로 명확함.</td><td class="pt">26</td></tr>
+            <tr><td class="lv">C</td><td>경험을 나열하였으나 세부 전개가 다소 얕고 문단 간 연결이 자연스럽지 못한 부분이 있음.</td><td class="pt">22</td></tr>
+            <tr><td class="lv">D</td><td>글의 분량이 부족하거나 단편적인 사실만을 단순 나열하여 완결성이 떨어짐.</td><td class="pt">18</td></tr>
+            <tr><td class="lv">E</td><td>주제와 동떨어진 내용이거나 글의 기본 형태를 갖추지 못함.</td><td class="pt">14</td></tr>
+            <tr class="grp"><th colspan="3">문장 간의 응집성 <small>(15점)</small></th></tr>
+            <tr><td class="lv">AB</td><td>문맥에 적절한 다양한 연결어와 지시어를 활용하여 문장 간의 흐름이 유기적이고 자연스럽게 연결됨.</td><td class="pt">15</td></tr>
+            <tr><td class="lv">CD</td><td>연결어와 지시어를 활용하였으나, 그 종류가 제한적이거나 문장 간의 흐름이 매끄럽지 못한 부분이 있음.</td><td class="pt">11</td></tr>
+            <tr><td class="lv">E</td><td>연결어와 지시어의 사용이 거의 없어 문장들이 나열식으로 단절되어 있으며, 글의 전개를 파악하기 어려움.</td><td class="pt">4</td></tr>
+            <tr class="grp"><th colspan="3">언어 정확성 <small>(20점)</small></th></tr>
+            <tr><td class="lv">A</td><td>시제, 수 일치, 격 등 문법적 오류가 거의 없어 글의 내용이 매우 명확하게 전달됨.</td><td class="pt">20</td></tr>
+            <tr><td class="lv">B</td><td>시제, 수 일치, 격 등에서 문법적 오류가 일부 있으나, 전체적인 내용은 명확하게 전달됨.</td><td class="pt">16</td></tr>
+            <tr><td class="lv">C</td><td>구조적 문법 오류나 부적절한 어휘 사용이 빈번하여, 일부 문장들의 의미가 불분명하게 전달됨.</td><td class="pt">12</td></tr>
+            <tr><td class="lv">D</td><td>구조적 문법 오류나 부적절한 어휘 사용이 많아, 내용 전달이 부분적으로만 이루어짐.</td><td class="pt">8</td></tr>
+            <tr><td class="lv">E</td><td>기본적인 문장 구조가 갖춰지지 않았거나, 문법적 오류가 너무 많아 작성자의 의도나 내용을 파악하기 매우 어려움.</td><td class="pt">4</td></tr>
+            <tr class="grp"><th colspan="3">고쳐쓰기 <small>(20점)</small></th></tr>
+            <tr><td class="lv">A</td><td>다음 사항을 모두 만족한 경우<br>- 영작 초안의 시제·수일치 등 문법 요소, 문장 구조, 어휘, 글의 응집성 중 서로 다른 2가지 이상 범주에서 오류 또는 개선이 필요한 부분을 수정 전/후로 제시함<br>- 글의 의미 전달이나 구조적 명확성에 어떻게 기여하는지 수정 이유를 구체적으로 설명함.</td><td class="pt">20</td></tr>
+            <tr><td class="lv">BC</td><td>영작 초안의 시제·수일치 등 문법 요소, 문장 구조, 어휘, 글의 응집성 중 1가지 이상의 범주에서 오류 또는 개선이 필요한 부분을 수정 전/후로 제시하였으나, 수정 이유가 단순하거나 일부 부정확함.</td><td class="pt">16</td></tr>
+            <tr><td class="lv">DE</td><td>영작 초안의 오류 또는 수정 전·후를 제시하지 않거나 틀리게 제시하고 수정 이유 설명이 틀림.</td><td class="pt">12</td></tr>
+            <tr class="grp"><th colspan="3">구술 표현 및 발표 태도 <small>(15점)</small></th></tr>
+            <tr><td class="lv">A</td><td>자연스러운 발음·억양과 적절한 시선 교환, 당당한 태도로 청중을 몰입시키며 유창하게 발표함.</td><td class="pt">15</td></tr>
+            <tr><td class="lv">B</td><td>정확한 발음과 또렷한 목소리로 청중에게 메시지를 안정감 있게 전달함.</td><td class="pt">12</td></tr>
+            <tr><td class="lv">C</td><td>대본에 의존하는 경향이 있으나 전달하고자 하는 바를 끝까지 발표함.</td><td class="pt">9</td></tr>
+            <tr><td class="lv">D</td><td>목소리가 작거나 발음이 모호하여 청중이 내용을 파악하는 데 다소 어려움이 있음.</td><td class="pt">6</td></tr>
+            <tr><td class="lv">E</td><td>발표 수행에 소극적이며 발화가 원활하지 않아 전달이 매우 미흡함.</td><td class="pt">3</td></tr>
+          </tbody>
+        </table>
+        <ul class="rb-note">
+          <li>수행평가에 전혀 참여하지 않은 학생은 0점 처리해요.</li>
+          <li>쓰기·말하기 활동은 수업 시간 안에 하고, 수업이 끝나면 제출해요.</li>
+          <li>AI는 허용된 범위에서만 쓰고, 쓴 경우 각 단계의 <b>AI 활용 기록</b>에 적어요.</li>
+          <li>AI 입력창에 본인이나 다른 사람의 학번·이름·학교명 등 개인정보를 넣으면 안 돼요.</li>
+          <li>선생님이 글의 내용을 물어보면 설명할 수 있어야 해요.</li>
+        </ul>
+      </div>
+    </details>
     <div class="tabs" role="tablist" id="tabs">
-      <button class="tab" role="tab" data-s="1" type="button"><span class="n">1차시</span><span class="t">① 한글 초안</span><span class="st"></span></button>
+      <button class="tab" role="tab" data-s="1" type="button"><span class="n">1차시</span><span class="t">① 한글로 쓰기</span><span class="st"></span></button>
       <button class="tab" role="tab" data-s="2" type="button"><span class="n">2차시</span><span class="t">② 영어로 옮기기</span><span class="st"></span></button>
       <button class="tab" role="tab" data-s="3" type="button"><span class="n">3차시</span><span class="t">③ 고쳐쓰기</span><span class="st"></span></button>
-      <button class="tab" role="tab" data-s="4" type="button"><span class="n">4차시</span><span class="t">④ 발표 대본</span><span class="st"></span></button>
     </div>
 
     <!-- ① -->
     <div class="panel" id="p1" data-s="1" hidden>
-      <h2>① 한글 초안</h2>
-      <p class="desc">올해 나의 한 해를 돌아보며 서론·본론·결론으로 나누어 한글로 써 봅시다.</p>
-      <div class="tip">💡 <b>한 칸에 한 문장, 한 문장에 한 생각만!</b><br>칸 하나에 문장 하나씩 쓰세요. 문장을 다 쓰고 <b>Enter</b>를 누르거나 <b>＋ 문장 추가</b>를 누르면 다음 칸이 생겨요.<br>다음 시간에 이 칸들이 그대로 한 문장씩 영어로 옮길 문장이 돼요. 짧고 분명한 문장일수록 영어로 옮기기 쉬워요.</div>
+      <h2>① 한글로 쓰기</h2>
+      <p class="desc">올해 나의 한 해를 돌아보며, <b>기억에 남는 일 3가지</b>를 서론·본론·결론으로 나누어 한글로 써 봅시다.</p>
+      <div class="tip">💡 <b>한 칸에 한 문장!</b><br>칸 하나에 문장 하나씩 쓰세요. 문장을 다 쓰고 <b>Enter</b>를 누르거나 <b>＋ 문장 추가</b>를 누르면 다음 칸이 생겨요.<br>다음 시간에 이 칸들이 그대로 한 문장씩 영어로 옮길 문장이 돼요. 짧고 분명한 문장일수록 영어로 옮기기 쉬워요.</div>
       <div class="sec">
         <div class="sec-h"><h3>1️⃣ 서론 <span class="en">(Introduction)</span></h3><span class="cnt" data-cnt="intro"></span></div>
-        <table class="guide"><tr><th>들어갈 내용</th><td><span class="it">① 관심 끌기</span><span class="it">② 한 해를 한 줄로 요약</span><span class="it">③ 무엇을 쓸지 예고(주제문)</span></td></tr><tr><th>분량</th><td>1문단, <b>1~3문장</b></td></tr></table>
+        <table class="guide"><tr><th>들어갈 내용</th><td><span class="pick">택1</span> 아래 중 <b>하나를 골라</b> 쓰세요.<br><span class="it">① 관심 끌기</span><span class="it">② 한 해를 한 줄로 요약</span><span class="it">③ 무엇을 쓸지 예고(주제문)</span><span class="it">④ 기타 (자유롭게)</span></td></tr><tr><th>분량</th><td>1문단, <b>1~3문장</b></td></tr></table>
         <details class="ex">
           <summary>✏️ 서론 예시 문장 보기</summary>
           <div class="ex-b">
@@ -234,14 +293,14 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
       </div>
       <div class="sec">
         <div class="sec-h"><h3>2️⃣ 본론 <span class="en">(Body)</span></h3><span class="cnt" data-cnt="body"></span></div>
-        <table class="guide"><tr><th>들어갈 내용</th><td>경험 2~3개 → 각각 <b>무슨 일</b> → <b>느낀 점</b> → <b>배운 점</b></td></tr><tr><th>분량</th><td>2~3문단 (한 문단에 <b>2~3문장</b>)</td></tr></table>
-        <p class="hint">※ 문단 하나에 경험 하나씩 쓰기 — 첫 번째 경험을 다 쓴 뒤 두 번째 경험을 이어서 쓰세요.</p>
+        <table class="guide"><tr><th>들어갈 내용</th><td>경험 <b>3개</b> → 각각 <b>무슨 일</b> → <b>느낀 점</b> → <b>배운 점</b></td></tr><tr><th>분량</th><td><b>3문단</b> (한 문단에 <b>2~3문장</b>)</td></tr></table>
+        <p class="hint">※ 문단 하나에 경험 하나씩 쓰기 — 첫 번째 → 두 번째 → 세 번째 경험 순서로 이어서 쓰세요.</p>
         <div class="rows" data-sec="body"></div>
         <div class="row-btns"><button class="btn small" type="button" data-add="body">＋ 문장 추가</button></div>
       </div>
       <div class="sec">
         <div class="sec-h"><h3>3️⃣ 결론 <span class="en">(Conclusion)</span></h3><span class="cnt" data-cnt="concl"></span></div>
-        <table class="guide"><tr><th>들어갈 내용</th><td><span class="it">① 깨달은 점 다시 정리</span><span class="it">② 내년 목표·다짐</span><span class="it">③ 감사·마무리</span></td></tr><tr><th>분량</th><td>1문단, <b>1~3문장</b></td></tr></table>
+        <table class="guide"><tr><th>들어갈 내용</th><td><span class="pick">택1</span> 아래 중 <b>하나를 골라</b> 쓰세요.<br><span class="it">① 깨달은 점 다시 정리</span><span class="it">② 내년 목표·다짐</span><span class="it">③ 감사·마무리</span><span class="it">④ 기타 (자유롭게)</span></td></tr><tr><th>분량</th><td>1문단, <b>1~3문장</b></td></tr></table>
         <details class="ex">
           <summary>✏️ 결론 예시 문장 보기</summary>
           <div class="ex-b">
@@ -287,18 +346,6 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
       </div>
     </div>
 
-    <!-- ④ -->
-    <div class="panel" id="p4" data-s="4" hidden>
-      <h2>④ 발표 대본</h2>
-      <p class="desc">③의 최종 영어 글을 불러와 친구들 앞에서 말하기 좋게 다듬으세요.</p>
-      <div class="tip">💡 발표용으로 다듬기: 너무 긴 문장은 둘로 나누기 · 청중에게 질문 던지기 (예: <i>Have you ever …?</i>) · 끊어 읽을 곳에 / 표시하기 · 강조할 단어 정하기</div>
-      <div class="row-btns"><button class="btn small" type="button" id="loadS3">③ 최종 글 불러오기</button></div>
-      <div class="sec">
-        <div class="sec-h"><label for="s4script">발표 대본</label><span class="cnt" id="s4words"></span></div>
-        <textarea id="s4script" class="tall" data-k="s4.script" data-label="④ 발표 대본"></textarea>
-      </div>
-    </div>
-
     <!-- 모든 탭 공통 (스크립트로 각 패널에 붙임) -->
     <template id="tplFoot">
       <fieldset class="ai">
@@ -306,7 +353,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
         <p class="privacy">⚠ AI에 이름·학번·학교명 등 개인정보를 절대 입력하지 마세요.</p>
         <label class="chk"><input type="checkbox" data-ai="none"> 이번 단계에서 AI를 사용하지 않았어요</label>
         <div class="aifields">
-          <div class="field"><label>사용한 AI 도구</label><input type="text" data-ai="tool" placeholder="예: ChatGPT, 파파고, 뤼튼 …"></div>
+          <div class="field"><label>사용한 AI 도구</label><input type="text" data-ai="tool" placeholder="예: ChatGPT, 제미나이, 클로드, 파파고, 뤼튼 …"></div>
           <div class="field" style="margin-bottom:0"><label>어떻게 활용했나요?</label>
             <textarea class="short" data-ai="how" placeholder="무엇을 물어봤는지, 어떤 도움을 받았는지, AI 답을 내가 어떻게 바꾸었는지 쓰세요."></textarea></div>
         </div>
@@ -327,7 +374,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
 /* ---------------- 기본 설정 ---------------- */
 const SECS = [["intro","서론"],["body","본론"],["concl","결론"]];
 const CATS = ["문법","문장구조","어휘","응집성"];
-const STAGE_NAMES = {1:"① 한글 초안",2:"② 영어로 옮기기",3:"③ 고쳐쓰기",4:"④ 발표 대본"};
+const STAGE_NAMES = {1:"① 한글로 쓰기",2:"② 영어로 옮기기",3:"③ 고쳐쓰기",4:"④ 발표 대본"};
 const DEMO = !/^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL.trim());
 
 const $ = (s, r=document) => r.querySelector(s);
@@ -455,7 +502,7 @@ function enterApp(r){
   $("#loginView").hidden = true; $("#appView").hidden = false;
   $("#who").hidden = false; $("#whoText").textContent = `${cred.cls}반 ${cred.num}번 ${cred.name}`;
   fillAll();
-  const first = [1,2,3,4].find(s=>!(meta["s"+s]||{}).submittedAt) || 4;
+  const first = [1,2,3].find(s=>!(meta["s"+s]||{}).submittedAt) || 3;
   showTab(first);
   if (r.first) toast("처음 오셨군요! 방금 입력한 4자리가 비밀번호로 정해졌어요.");
 }
@@ -476,7 +523,7 @@ function fillAll(){
     $(".ai",p).classList.toggle("off", !!ai.none);
   });
   initRows(); for (const [k] of SECS) renderS1(k);
-  updateS1Counts(); reconcileS2(); renderS2(); renderS3(); updateS4(); refreshStatus();
+  updateS1Counts(); reconcileS2(); renderS2(); renderS3(); refreshStatus();
 }
 
 /* 패널마다 AI 기록 + 저장 버튼 붙이기 */
@@ -496,7 +543,6 @@ $$(".panel").forEach(p=>{
     markDirty(s);
     if (s===1) updateS1Counts();
     if (s===3) updateS3Counts();
-    if (s===4) updateS4();
   });
   $("[data-act=save]",p).addEventListener("click", ()=>save(s,false));
   $("[data-act=submit]",p).addEventListener("click", ()=>save(s,true));
@@ -510,7 +556,6 @@ function showTab(s){
   $$(".panel").forEach(p=>p.hidden = +p.dataset.s!==s);
   if (s===2){ reconcileS2(); renderS2(); }
   if (s===3) renderS3();
-  if (s===4) updateS4();
   $$(`#p${s} textarea`).forEach(autoGrow);
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -553,7 +598,7 @@ document.addEventListener("paste", e=>{
 
 /* ---------------- ① 한 칸에 한 문장 ---------------- */
 // 저장 형식: data.s1.intro 등은 "문장\n문장\n…" (한 줄 = 한 칸). 교사용 시트에도 한 줄에 한 문장으로 보임.
-const S1_MIN = {intro:3, body:6, concl:3};
+const S1_MIN = {intro:3, body:9, concl:3};
 let s1rows = {intro:[], body:[], concl:[]};
 function s1Lines(k){ return String(data.s1[k]||"").split("\n").map(s=>s.trim()).filter(Boolean); }
 function multiCount(t){ return splitSentences(t).length; }
@@ -660,7 +705,7 @@ function renderS2(){
     const g = document.createElement("div"); g.className = "group";
     g.innerHTML = `<h3>${label}</h3>`;
     const list = data.s2.pairs[k] || [];
-    if (!list.length) g.insertAdjacentHTML("beforeend", `<div class="empty">① 한글 초안의 ${label}을(를) 먼저 써 주세요.</div>`);
+    if (!list.length) g.insertAdjacentHTML("beforeend", `<div class="empty">① 한글로 쓰기의 ${label}을(를) 먼저 써 주세요.</div>`);
     list.forEach((p, i)=>{
       total++;
       const row = document.createElement("div"); row.className = "pair";
@@ -751,18 +796,6 @@ $("#copyS2").addEventListener("click", ()=>{
   data.s3.final = j; $("#s3final").value = j; autoGrow($("#s3final")); updateS3Counts(); markDirty(3);
 });
 
-/* ---------------- ④ ---------------- */
-function updateS4(){
-  const w = wordCount(data.s4.script);
-  const sec = Math.round(w / 120 * 60);
-  $("#s4words").textContent = `${w}단어 · 예상 발표 시간 약 ${Math.floor(sec/60)}분 ${sec%60}초`;
-}
-$("#loadS3").addEventListener("click", ()=>{
-  const f = (data.s3.final||"").trim(); if (!f) return toast("③의 최종 영어 글이 아직 비어 있어요.", true);
-  if (data.s4.script.trim() && !confirm("발표 대본 칸에 이미 쓴 내용이 있어요.\n③의 최종 글로 바꿔 넣을까요? (지금 칸의 내용은 사라져요)")) return;
-  data.s4.script = f; $("#s4script").value = f; autoGrow($("#s4script")); updateS4(); markDirty(4);
-});
-
 /* ---------------- 저장 · 제출 ---------------- */
 function submitWarnings(s){
   const w = [];
@@ -781,7 +814,6 @@ function submitWarnings(s){
     if (data.s3.edits.some(e=>e.cat && !(e.before.trim()&&e.after.trim()&&e.why.trim()))) w.push("수정 전·후·이유 중 비어 있는 칸이 있어요.");
     if (!data.s3.final.trim()) w.push("최종 영어 글이 비어 있어요.");
   }
-  if (s===4 && !data.s4.script.trim()) w.push("발표 대본이 비어 있어요.");
   const ai = data["s"+s].ai;
   if (!ai.none && !ai.tool.trim() && !ai.how.trim()) w.push("AI 활용 기록을 쓰거나 'AI를 사용하지 않았어요'에 체크하세요.");
   return w;
