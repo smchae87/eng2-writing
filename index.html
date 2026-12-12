@@ -980,12 +980,14 @@ function refreshStatus(){
 /* 고친 뒤 저장 안 한 내용: 이 기기에도 잠깐 보관(인터넷 끊김 대비) */
 function backupKey(){ return cred ? `eng2w-backup-${cred.cls}-${cred.num}` : ""; }
 let bkTimer = null;
+function backupNow(){
+  clearTimeout(bkTimer);
+  try{ localStorage.setItem(backupKey(), JSON.stringify({data, dirty:Object.keys(dirty).filter(k=>dirty[k]).map(Number), at:Date.now()})); }catch(e){}
+}
 function markDirty(s){
   if (!dirty[s]){ dirty[s] = true; refreshStatus(); }
   clearTimeout(bkTimer);
-  bkTimer = setTimeout(()=>{
-    try{ localStorage.setItem(backupKey(), JSON.stringify({data, dirty:Object.keys(dirty).filter(k=>dirty[k]).map(Number), at:Date.now()})); }catch(e){}
-  }, 800);
+  bkTimer = setTimeout(backupNow, 800);
 }
 window.addEventListener("beforeunload", e=>{ if (cred && Object.values(dirty).some(Boolean)){ e.preventDefault(); e.returnValue = ""; } });
 
@@ -1270,11 +1272,20 @@ async function save(s, submit){
   $(`#p${s} [data-act=${submit?"submit":"save"}]`).textContent = "⏳ 저장 중…";
   const sentPaste = pasteLog.slice();
   const stages = [...new Set([s].concat([1,2,3,4].filter(k=>dirty[k])))];   // 고친 단계는 모두 저장 시각 기록
-  const r = await api({action:"save", cls:cred.cls, num:cred.num, name:cred.name, pw:cred.pw, stage:s, stages, submit, data, paste:sentPaste});
+  const known = {}; for (const k of [1,2,3,4]) known["s"+k] = (meta["s"+k]||{}).savedAt || "";   // 이 화면이 알고 있는 마지막 저장 시각
+  const r = await api({action:"save", cls:cred.cls, num:cred.num, name:cred.name, pw:cred.pw, stage:s, stages, submit, data, known, paste:sentPaste});
   btns.forEach(b=>b.disabled = false);
   $(`#p${s} [data-act=save]`).textContent = "💾 임시저장"; $(`#p${s} [data-act=submit]`).textContent = "📮 제출";
   busy = false;
   if (r.closed){ closed = r.closed; applyClosed(); }
+  if (r.conflict){
+    backupNow();
+    if (confirm("⚠ " + r.msg + "\n\n이 화면의 글은 예전 글일 수 있어요.\n\n[확인] 새로고침해서 최신 글 불러오기\n        (이 화면에서 쓴 글은 이 기기에 남아 있어서, 새로고침 뒤 불러올지 다시 물어봐요)\n[취소] 이 화면에 그대로 있기")){
+      for (const k in dirty) dirty[k] = false;   // 새로고침 경고 창이 뜨지 않게 (글은 이미 이 기기에 보관함)
+      location.reload();
+    }
+    return;
+  }
   if (!r.ok) return toast((r.msg||"저장하지 못했어요.") + (closed.includes(s) ? "" : " (쓴 글은 이 기기에 임시로 남아 있어요)"), true);
   pasteLog = pasteLog.slice(sentPaste.length);
   meta = r.meta || meta;
