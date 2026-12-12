@@ -220,6 +220,22 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:10px 0 30px}
 .ex-e .af{color:var(--ok)}
 .ex-e .why{display:block;color:var(--sub);font-size:14px;margin-top:2px}
 .ex-e mark{background:#fff1a8;padding:0 2px;border-radius:3px}
+/* 마감 */
+.more{font-size:13px;color:var(--sub)}
+.dl{background:#fff6d6;border:3px dashed #e0a030;border-radius:18px;color:#5a3d00;text-align:center}
+.dl[hidden]{display:none}
+.dl-hero{max-width:440px;margin:26px auto -14px;padding:14px 16px}
+.dl-hero .dl-k{font-size:14px;font-weight:700;letter-spacing:1px}
+.dl-hero .dl-when{display:block;font-size:24px;font-weight:800;color:#b3261e;margin:2px 0 4px;letter-spacing:-.5px}
+.dl-hero .dl-sub{font-size:13px}
+.dl-dd{display:inline-block;background:#b3261e;color:#fff;border-radius:99px;padding:1px 10px;font-weight:800;font-size:14px;margin-left:6px;vertical-align:2px}
+.dl-dd.past{background:#6b7280}
+.dl-bar{margin:16px 0 0;padding:8px 12px;font-size:15px;border-width:2px}
+.dl-bar b{color:#b3261e}
+.lockbar{background:#eef0f4;border:2px solid #a3abb8;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:#3b4350}
+.lockbar[hidden]{display:none}
+.tab.locked .t::after{content:" 🔒"}
+.panel.locked textarea,.panel.locked input[type=text]{background:#f3f4f6;color:#555}
 /* 처음 등록 확인 창 */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(30,25,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal[hidden]{display:none}
@@ -313,6 +329,12 @@ footer{padding-bottom:36px}
 </header>
 
 <main class="wrap">
+  <!-- 최종 마감 안내 (첫 화면) -->
+  <div class="dl dl-hero" id="dlHero">
+    <div class="dl-k">⏰ 최종 마감 <span class="dl-dd" data-dl="dd"></span></div>
+    <b class="dl-when" data-dl="when"></b>
+    <div class="dl-sub" data-dl="sub">①·②·③ 세 단계를 모두 이 시간까지 제출하세요.</div>
+  </div>
   <!-- 로그인 -->
   <section class="login" id="loginView">
     <div class="hello">🐣📝💬</div>
@@ -333,6 +355,7 @@ footer{padding-bottom:36px}
 
   <!-- 작업 화면 -->
   <section id="appView" hidden>
+    <div class="dl dl-bar">⏰ 최종 마감 <b data-dl="when"></b><span class="dl-dd" data-dl="dd"></span></div>
     <details class="rubric">
       <summary>📋 채점 기준 보기 <span>(100점 · 수행평가 15%)</span></summary>
       <div class="rb">
@@ -370,7 +393,7 @@ footer{padding-bottom:36px}
         <ul class="rb-note">
           <li>수행평가에 전혀 참여하지 않은 학생은 0점 처리해요.</li>
           <li>쓰기·말하기 활동은 수업 시간 안에 하고, 수업이 끝나면 제출해요.</li>
-          <li>AI는 허용된 범위에서만 쓰고, 쓴 경우 각 단계의 <b>AI 활용 기록</b>에 적어요.</li>
+          <li>AI는 허용된 범위에서만 써요. 각 단계마다 <b>AI 활용 여부</b>를 꼭 표시하고, 사용했다면 활용 기록과 점검표도 써요.</li>
           <li>AI 입력창에 본인이나 다른 사람의 학번·이름·학교명 등 개인정보를 넣으면 안 돼요.</li>
           <li>선생님이 글의 내용을 물어보면 설명할 수 있어야 해요.</li>
         </ul>
@@ -389,14 +412,14 @@ footer{padding-bottom:36px}
       <div class="tip">💡 <b>한 칸에 한 문장!</b><br>칸 하나에 문장 하나씩 쓰세요. 문장을 다 쓰고 <b>Enter</b>를 누르거나 <b>＋ 문장 추가</b>를 누르면 다음 칸이 생겨요.<br>다음 시간에 이 칸들이 그대로 한 문장씩 영어로 옮길 문장이 돼요. 짧고 분명한 문장일수록 영어로 옮기기 쉬워요.</div>
       <div class="sec">
         <div class="sec-h"><h3>1️⃣ 서론 <span class="en">(Introduction)</span></h3><span class="cnt" data-cnt="intro"></span></div>
-        <table class="guide"><tr><th>들어갈 내용</th><td><span class="pick">택1</span> 아래 중 <b>하나를 골라</b> 쓰세요.<br><span class="it">① 관심 끌기</span><span class="it">② 한 해를 한 줄로 요약</span><span class="it">③ 무엇을 쓸지 예고(주제문)</span><span class="it">④ 기타 (자유롭게)</span></td></tr><tr><th>분량</th><td>1문단, <b>1~3문장</b></td></tr></table>
+        <table class="guide"><tr><th>들어갈 내용</th><td><span class="pick">택1</span> 아래 중 <b>하나를 골라</b> 쓰세요.<br><span class="it">① 관심 끌기</span><span class="it">② 한 해를 한 줄로 요약</span><span class="it">③ 무엇을 쓸지 예고(주제문)</span><span class="it">④ 기타 (자유롭게)</span></td></tr><tr><th>분량</th><td>1문단, <b>1~3문장</b> <span class="more">(3문장 이상 써도 됩니다)</span></td></tr></table>
         <details class="ex">
           <summary>✏️ 서론 예시 문장 보기</summary>
           <div class="ex-b">
             <ul class="ex-s">
               <li><span class="tag">관심 끌기</span>올해를 돌아보면, 도전으로 가득한 한 해였다고 말할 수 있다.</li>
               <li><span class="tag">한 줄 요약</span>2026년은 나에게 성장의 해였다.</li>
-              <li><span class="tag">주제문</span>이 글에서 나는 나를 변화시킨 두 가지 경험에 대해 이야기하려고 한다.</li>
+              <li><span class="tag">주제문</span>이 글에서 나는 나를 변화시킨 세 가지 경험에 대해 이야기하려고 한다.</li>
             </ul>
             <p class="ex-note">※ 예시 문장을 그대로 쓰지 말고, <b>자신만의 문장</b>으로 바꿔서 쓰세요.</p>
           </div>
@@ -406,7 +429,7 @@ footer{padding-bottom:36px}
       </div>
       <div class="sec">
         <div class="sec-h"><h3>2️⃣ 본론 <span class="en">(Body)</span></h3><span class="cnt" data-cnt="body"></span></div>
-        <table class="guide"><tr><th>들어갈 내용</th><td>경험 <b>3개</b><br>각 경험은 <b>구체적인 일</b> → <b>느낀 점 또는 배운 점</b></td></tr><tr><th>분량</th><td>각 경험을 <b>한 문단</b>에 적기, 한 문단은 <b>2~3문장</b></td></tr></table>
+        <table class="guide"><tr><th>들어갈 내용</th><td>경험 <b>3개</b><br>각 경험은 <b>구체적인 일</b> → <b>느낀 점 또는 배운 점</b></td></tr><tr><th>분량</th><td>각 경험을 <b>한 문단</b>에 적기, 한 문단은 <b>2~3문장</b> <span class="more">(3문장 이상 써도 됩니다)</span></td></tr></table>
         <div class="para">
           <div class="para-h"><b>경험 1</b><span class="para-tip">어떤 일이 있었는지 구체적으로 쓰고, 그 일로 느낀 점 또는 배운 점 쓰기</span><span class="pcnt" data-pcnt="0"></span></div>
           <div class="rows" data-sec="body" data-p="0"></div>
@@ -425,7 +448,7 @@ footer{padding-bottom:36px}
       </div>
       <div class="sec">
         <div class="sec-h"><h3>3️⃣ 결론 <span class="en">(Conclusion)</span></h3><span class="cnt" data-cnt="concl"></span></div>
-        <table class="guide"><tr><th>들어갈 내용</th><td><span class="pick">택1</span> 아래 중 <b>하나를 골라</b> 쓰세요.<br><span class="it">① 깨달은 점 다시 정리</span><span class="it">② 내년 목표·다짐</span><span class="it">③ 감사·마무리</span><span class="it">④ 기타 (자유롭게)</span></td></tr><tr><th>분량</th><td>1문단, <b>1~3문장</b></td></tr></table>
+        <table class="guide"><tr><th>들어갈 내용</th><td><span class="pick">택1</span> 아래 중 <b>하나를 골라</b> 쓰세요.<br><span class="it">① 깨달은 점 다시 정리</span><span class="it">② 내년 목표·다짐</span><span class="it">③ 감사·마무리</span><span class="it">④ 기타 (자유롭게)</span></td></tr><tr><th>분량</th><td>1문단, <b>1~3문장</b> <span class="more">(3문장 이상 써도 됩니다)</span></td></tr></table>
         <details class="ex">
           <summary>✏️ 결론 예시 문장 보기</summary>
           <div class="ex-b">
@@ -516,7 +539,7 @@ footer{padding-bottom:36px}
     </template>
   </section>
 </main>
-<footer>💾 글을 쓰다가 자주 [임시저장]을 눌러 주세요. 제출한 뒤에도 고쳐서 다시 제출할 수 있어요. 🍀</footer>
+<footer>💾 글을 쓰다가 자주 [임시저장]을 눌러 주세요. 제출한 뒤에도 마감 전까지는 고쳐서 다시 제출할 수 있어요. 🍀</footer>
 <div class="modal" id="newDlg" hidden role="dialog" aria-modal="true" aria-labelledby="newDlgT">
   <div class="modal-box">
     <div class="big-em">📝</div>
@@ -550,6 +573,25 @@ let dirty = {1:false,2:false,3:false,4:false};
 let pasteLog = [];        // 붙여넣기 기록(교사용 시트로만 보냄, 화면에 표시 안 함)
 let cur = 1;
 let busy = false;
+let closed = [];          // 마감된 단계 번호 (서버가 알려 줌)
+let DEADLINE = "2026-12-17 23:59";   // 최종 마감. 서버 시트 '⏰ 마감 설정' 값으로 바뀜
+function dlDate(){
+  const m = String(DEADLINE||"").match(/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/);
+  return m ? new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:59+09:00`) : null;
+}
+function renderDeadline(){
+  const d = dlDate();
+  $$(".dl").forEach(el=>{ if (el.id!=="dlHero" || !cred) el.hidden = !d; });
+  if (!d) return;
+  const k = new Date(d.getTime()+9*3600e3), t = new Date(Date.now()+9*3600e3);   // 한국 시각
+  const p2 = x=>String(x).padStart(2,"0");
+  const when = `${k.getUTCMonth()+1}월 ${k.getUTCDate()}일(${"일월화수목금토"[k.getUTCDay()]}) ${p2(k.getUTCHours())}:${p2(k.getUTCMinutes())}까지`;
+  const days = Math.round((Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()) - Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()))/864e5);
+  const past = Date.now() > d.getTime();
+  $$("[data-dl=when]").forEach(e=>e.textContent = when);
+  $$("[data-dl=dd]").forEach(e=>{ e.textContent = past ? "마감됨" : days>0 ? `D-${days}` : "D-day 오늘 마감!"; e.classList.toggle("past", past); });
+  $$("[data-dl=sub]").forEach(e=>e.textContent = past ? "마감 시간이 지났어요. 접속하면 쓴 글을 볼 수만 있어요." : "①·②·③ 세 단계를 모두 이 시간까지 제출하세요.");
+}
 
 function emptyAI(){ return {use:"", tools:[], toolEtc:"", purposes:[], purposeEtc:"", how:"", check:[], none:false, tool:""}; }
 function fixAI(a){   // 예전 형식(none/tool/how) → 새 형식
@@ -641,6 +683,9 @@ function demoApi(b){
     if (!r){ r = db[key] = {name:b.name, pw:b.pw, data:null, meta:{}}; }
     else if (r.name !== b.name) return res({ok:false, msg:"이 반·번호는 다른 이름으로 등록되어 있어요."});
     else if (r.pw !== b.pw) return res({ok:false, msg:"비밀번호가 맞지 않아요."});
+    const dl = localStorage.getItem("eng2w-demo-deadline") ?? DEADLINE;
+    const closed = dl && new Date(dl.replace(" ","T")+":59+09:00") < new Date() ? [1,2,3] : [];
+    if (b.action === "save" && closed.includes(b.stage)) return res({ok:false, closed, msg:"최종 마감 시간이 지나서 더 이상 저장·제출할 수 없어요."});
     if (b.action === "save"){
       for (const st of b.stages||[b.stage]){ const x = r.meta["s"+st] = r.meta["s"+st] || {}; x.savedAt = now; }
       const m = r.meta["s"+b.stage];
@@ -648,7 +693,7 @@ function demoApi(b){
       r.data = b.data; r.paste = (r.paste||[]).concat(b.paste||[]);
     }
     localStorage.setItem("eng2w-demo-db", JSON.stringify(db));
-    res({ok:true, data:r.data, meta:r.meta, first: b.action==="login" && !r.data && !Object.keys(r.meta).length});
+    res({ok:true, closed, deadline:dl, data:r.data, meta:r.meta, first: b.action==="login" && !r.data && !Object.keys(r.meta).length});
   }, 250));
 }
 
@@ -692,7 +737,8 @@ function confirmNew(c){
   });
 }
 function enterApp(r){
-  data = normalize(r.data); meta = r.meta || {};
+  data = normalize(r.data); meta = r.meta || {}; closed = r.closed || [];
+  if (r.deadline !== undefined){ DEADLINE = r.deadline; renderDeadline(); }
   // 이 기기에 저장되지 못한 글이 남아 있으면 되살릴지 묻기
   const bk = localStorage.getItem(backupKey());
   if (bk){
@@ -703,7 +749,7 @@ function enterApp(r){
       } else localStorage.removeItem(backupKey());
     }catch(e){ localStorage.removeItem(backupKey()); }
   }
-  $("#loginView").hidden = true; $("#appView").hidden = false;
+  $("#loginView").hidden = true; $("#appView").hidden = false; $("#dlHero").hidden = true;
   $("#who").hidden = false; $("#whoText").textContent = `2학년 ${cred.cls}반 ${cred.num}번 ${cred.name}`;
   fillAll();
   const first = [1,2,3].find(s=>!(meta["s"+s]||{}).submittedAt) || 3;
@@ -893,7 +939,28 @@ function showTab(s){
   if (s===2){ reconcileS2(); renderS2(); }
   if (s===3) renderS3();
   $$(`#p${s} textarea`).forEach(autoGrow);
+  applyClosed();
   window.scrollTo({top:0, behavior:"smooth"});
+}
+/* 마감된 단계: 볼 수만 있고 고치기·저장·제출 불가 */
+function applyClosed(){
+  $$(".tab").forEach(t=>t.classList.toggle("locked", closed.includes(+t.dataset.s)));
+  $$(".panel").forEach(p=>{
+    const on = closed.includes(+p.dataset.s);
+    p.classList.toggle("locked", on);
+    let bar = $(".lockbar", p);
+    if (!bar){
+      bar = document.createElement("div"); bar.className = "lockbar";
+      bar.innerHTML = "🔒 <b>최종 마감 시간이 지났어요.</b> 쓴 글을 볼 수는 있지만, 고치거나 저장·제출할 수 없어요.<br>더 써야 할 사정이 있으면 선생님께 말씀하세요.";
+      $("h2", p).after(bar);
+    }
+    bar.hidden = !on;
+    $$("textarea, input[type=text]", p).forEach(el=> el.readOnly = on);
+    $$("button, select, input[type=radio], input[type=checkbox]", p).forEach(el=>{
+      if (on){ if (!el.disabled){ el.disabled = true; el.dataset.lk = "1"; } }
+      else if (el.dataset.lk){ el.disabled = false; delete el.dataset.lk; }
+    });
+  });
 }
 function refreshStatus(){
   $$(".tab").forEach(t=>{
@@ -993,7 +1060,7 @@ function renderS1(k, pi, focus, caret){
       rows[i] = ta.value; syncS1(k); showMulti();
     });
     ta.addEventListener("keydown", e=>{
-      if (e.isComposing || e.keyCode===229) return;
+      if (e.isComposing || e.keyCode===229 || ta.readOnly) return;
       if (e.key==="Enter" && !e.shiftKey){
         e.preventDefault();
         const c = ta.selectionStart;
@@ -1029,8 +1096,8 @@ function updateS1Counts(){
   }
   s1Paras("body").forEach((lines, pi)=>{
     const el = $(`[data-pcnt="${pi}"]`), n = lines.length;
-    el.className = "pcnt" + (n>=2 && n<=3 ? " ok" : n ? " no" : "");
-    el.textContent = !n ? "2~3문장" : n>=2 && n<=3 ? `${n}문장 ✓` : `${n}문장 (2~3문장으로)`;
+    el.className = "pcnt" + (n>=2 ? " ok" : n ? " no" : "");
+    el.textContent = !n ? "2~3문장" : n>=2 ? `${n}문장 ✓` : `${n}문장 (2문장 이상으로)`;
   });
 }
 
@@ -1164,10 +1231,13 @@ $("#copyS2").addEventListener("click", ()=>{
 function submitWarnings(s){
   const w = [];
   if (s===1){
-    for (const [k,l] of SECS) if (PARAS[k]===1 && !s1Lines(k).length) w.push(`${l}이(가) 비어 있어요.`);
+    for (const [k,l] of SECS) if (PARAS[k]===1){
+      const n = s1Lines(k).length;
+      if (!n) w.push(`${l}이(가) 비어 있어요.`);
+    }
     s1Paras("body").forEach((lines, pi)=>{
       if (!lines.length) w.push(`본론 경험 ${pi+1}이(가) 비어 있어요.`);
-      else if (lines.length < 2 || lines.length > 3) w.push(`본론 경험 ${pi+1}은(는) 2~3문장으로 써요. (지금 ${lines.length}문장)`);
+      else if (lines.length < 2) w.push(`본론 경험 ${pi+1}은(는) 2문장 이상 써요. (지금 ${lines.length}문장)`);
     });
     const m = SECS.reduce((n,[k])=>n + s1Lines(k).filter(t=>multiCount(t)>1).length, 0);
     if (m) w.push(`한 칸에 두 문장 이상 쓴 곳이 ${m}곳 있어요. (⚠ 표시된 칸의 [칸 나누기]를 누르세요)`);
@@ -1187,10 +1257,11 @@ function submitWarnings(s){
 }
 async function save(s, submit){
   if (busy) return;
+  if (closed.includes(s)) return toast("최종 마감 시간이 지나서 더 이상 저장·제출할 수 없어요.", true);
   if (submit){
     const w = submitWarnings(s);
     const msg = (w.length ? "확인해 주세요:\n- " + w.join("\n- ") + "\n\n그래도 " : "") +
-      `${STAGE_NAMES[s]}을(를) 제출할까요?\n제출 시각이 기록돼요. 제출한 뒤에도 고쳐서 다시 제출할 수 있어요.`;
+      `${STAGE_NAMES[s]}을(를) 제출할까요?\n제출 시각이 기록돼요. 마감 전까지는 고쳐서 다시 제출할 수 있어요.`;
     if (!confirm(msg)) return;
   }
   busy = true;
@@ -1203,7 +1274,8 @@ async function save(s, submit){
   btns.forEach(b=>b.disabled = false);
   $(`#p${s} [data-act=save]`).textContent = "💾 임시저장"; $(`#p${s} [data-act=submit]`).textContent = "📮 제출";
   busy = false;
-  if (!r.ok) return toast((r.msg||"저장하지 못했어요.") + " (쓴 글은 이 기기에 임시로 남아 있어요)", true);
+  if (r.closed){ closed = r.closed; applyClosed(); }
+  if (!r.ok) return toast((r.msg||"저장하지 못했어요.") + (closed.includes(s) ? "" : " (쓴 글은 이 기기에 임시로 남아 있어요)"), true);
   pasteLog = pasteLog.slice(sentPaste.length);
   meta = r.meta || meta;
   for (const k in dirty) dirty[k] = false;   // 서버에는 전체 글이 저장되므로 모두 저장된 상태
@@ -1221,6 +1293,9 @@ function toast(msg, bad){
 
 /* ---------------- 시작 ---------------- */
 $("#demoBar").hidden = !DEMO;
+renderDeadline();
+if (DEMO){ const x = localStorage.getItem("eng2w-demo-deadline"); if (x !== null){ DEADLINE = x; renderDeadline(); } }
+else fetch(API_URL.trim()).then(r=>r.json()).then(j=>{ if (j && j.deadline !== undefined){ DEADLINE = j.deadline; renderDeadline(); } }).catch(()=>{});
 (async ()=>{
   const c = sessionStorage.getItem("eng2w-cred");
   if (!c) return;
